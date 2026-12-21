@@ -1,0 +1,2555 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>maria chenk — дизайнер и автор MONRAY</title>
+<style>
+:root{--ink:#181b27;--muted:#646978;--line:#e4e6ed;--paper:#fff;--ground:#f4f5f8;--blue:#263fdb;--blue-pale:#eef1ff;--orange:#ff8848;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--ground);font-size:14px}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}button:disabled,input:disabled{cursor:default;opacity:.42}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button,select{touch-action:manipulation}[hidden]{display:none!important}.icon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.icon.small{width:15px;height:15px}
+.topbar{height:74px;padding:0 clamp(16px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--paper);border-bottom:1px solid var(--line)}.actions,.action-group,.canvas-actions,.dimensions,.stage-help,.panel-title{display:flex;align-items:center}.actions,.action-group{gap:8px}.action-group+.action-group{margin-left:7px;padding-left:15px;border-left:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;font-size:12px;font-weight:650;white-space:nowrap;transition:background .15s,border-color .15s}.btn:hover:not(:disabled){background:#f4f5fa;border-color:#cdd2df}.btn.plain{background:transparent;border-color:transparent}.btn[aria-pressed=true],.btn.active{background:var(--blue-pale);color:var(--blue);border-color:#dbe1ff}.btn.icon-only{width:33px;padding:0;min-height:32px}.btn.full{width:100%;margin-top:8px}
+.layout{max-width:1710px;padding:25px clamp(16px,3vw,44px) 25px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:18px;align-items:start}.workspace,.inspector{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:0 2px 6px #18264a06}.workspace{overflow:hidden}.canvas-header,.canvas-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 15px;min-height:56px}.canvas-actions{gap:7px}.compare-label{display:none}.stage{position:relative;display:grid;place-items:center;height:clamp(360px,calc(100dvh - 242px),850px);overflow:auto;overscroll-behavior:contain;background-color:#eeeff4;background-image:radial-gradient(#9ba4ba63 0.75px,transparent 0.75px);background-size:16px 16px;border-block:1px solid var(--line)}.stage.dragging{box-shadow:inset 0 0 0 3px var(--blue);background-color:#e4e8ff}.stage-center{display:grid;place-items:center;min-width:100%;min-height:100%;padding:20px}.frame{position:relative;display:flex;flex:none;box-shadow:0 9px 36px #161f423b;background:#f8f8fb conic-gradient(#daddE8 25%,#f8f8fb 0 50%,#daddE8 0 75%,#f8f8fb 0) 0 0/18px 18px}.frame canvas{width:100%;height:100%;display:block}.frame canvas+canvas{position:absolute;inset:0}.frame.editing{touch-action:none}.frame.editing canvas{cursor:crosshair}.brush-cursor{pointer-events:none;position:absolute;z-index:2;border:1px solid #fff;box-shadow:0 0 0 1px #172253ab;border-radius:50%;transform:translate(-50%,-50%)}.empty{text-align:center;color:var(--muted);max-width:255px}.canvas-footer{min-height:48px}.dimensions,.stage-help{color:var(--muted);font-size:11px;gap:7px}.dimensions{font-variant-numeric:tabular-nums}.stage-help{min-width:0}.stage-help span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage-help .icon{color:var(--blue)}
+.inspector{overflow:hidden}.panel-title{gap:9px;padding:17px 17px 15px;font-weight:760;font-size:14px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0 11px;border-bottom:1px solid var(--line);gap:2px}.tab{border:0;border-bottom:2px solid transparent;padding:10px 4px 11px;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap}.tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--blue)}.tab:hover{color:var(--blue);background:#f7f8ff}.tab-panel{padding:0 17px;max-height:calc(100dvh - 213px);overflow:auto}.group{padding:17px 0;border-bottom:1px solid var(--line)}.group:last-child{border-bottom:0}.group h2,.group legend{font-size:13px;font-weight:760;margin:0 0 11px}.group p,.hint{color:var(--muted);font-size:11.5px;line-height:1.5;margin:8px 0 0}.group .row:first-child{margin-top:0}.group .subheading{margin-top:14px}.range{display:block;margin:11px 0 0}.range-top,.field-heading,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row output,.range output{font-size:11px;color:var(--blue);background:var(--blue-pale);border-radius:5px;padding:2px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}.range label,.range .range-name,.row label{font-size:11.5px;font-weight:620}
+.palette-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.preset,.background-tile{min-width:0;padding:5px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:10px;display:grid;gap:5px;text-align:left}.preset[aria-pressed=true],.background-tile[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);font-weight:750}.preset .swatch{height:22px;border-radius:4px;background:var(--swatch)}.palette-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}.color-control{min-width:0;display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);white-space:nowrap}.color-control input[type=color],input[type=color]{appearance:none;width:22px;height:22px;flex:0 0 auto;padding:0;border:1px solid #dfe2e9;border-radius:5px;background:#fff;cursor:pointer}.color-control input::-webkit-color-swatch-wrapper,input[type=color]::-webkit-color-swatch-wrapper{padding:2px}.color-control input::-webkit-color-swatch,input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}.palette-strip{height:7px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#0b1957,#246ed2,#f4fbff 76%,#ff7b32)}.group-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.group-heading h2{margin:0}.text-button{border:0;padding:1px 0;background:transparent;color:var(--blue);font-size:11px;font-weight:650;white-space:nowrap}.text-button:hover:not(:disabled){text-decoration:underline}.row select{min-width:108px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font-size:11px}.segment{display:flex;gap:5px}.segment .btn{min-width:0;flex:1;padding-inline:7px;font-size:11px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tool-grid .btn{font-size:11px;min-height:33px}.switch{appearance:none;display:inline-grid;align-items:center;width:33px;height:19px;border:0;border-radius:20px;background:#d7dbe6;cursor:pointer;margin:0;flex:none}.switch::after{content:"";height:13px;width:13px;margin-left:3px;background:white;border-radius:50%;box-shadow:0 1px 2px #1a20482c}.switch:checked{background:var(--blue)}.switch:checked::after{transform:translateX(14px)}.backgrounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.background-tile .swatch{height:34px;border-radius:4px;background:var(--swatch)}.notice{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);background:#222841;color:white;border:1px solid #ffffff24;border-radius:9px;padding:10px 15px;max-width:min(90vw,540px);font-size:12px;box-shadow:0 8px 20px #20254033}.camera-raw{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}.shortcut{font-size:10px;color:var(--muted);font-weight:500;white-space:nowrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1200px){.compare-label{display:inline}}@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:12px}.stage-help{display:none}.shortcut{display:none}}@media(max-width:720px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding-block:12px;gap:10px}.actions{max-width:100%;gap:3px;flex-wrap:wrap}.action-group{gap:4px}.action-group+.action-group{margin-left:2px;padding-left:6px}.actions .btn{min-height:32px;padding-inline:8px}.layout{grid-template-columns:minmax(0,1fr);padding-top:12px}.stage{height:clamp(275px,54vh,620px)}.tab-panel{max-height:none}.canvas-header{min-height:46px}.canvas-footer{min-height:42px}}@media(max-width:410px){.topbar{padding-inline:10px}.layout{padding-inline:9px}.actions .icon{width:14px;height:14px}.actions .btn{font-size:11px;padding-inline:6px}}
+.click-selection{display:flex;gap:6px;grid-column:1/-1}.click-selection .btn:first-child{flex:1}.click-selection .btn.icon-only{color:var(--blue)}
+.selection-settings{padding-block:13px}.selection-settings summary{font-size:13px;font-weight:760;cursor:pointer}.selection-settings .range{margin-top:8px}
+.palette-select .preset:hover:not([aria-pressed=true]){border-color:#aab8f0;background:#f8f9ff}.palette-edit{margin-top:14px}.palette-edit h3{margin:0 0 8px;font-size:12px}.palette-edit .palette-strip{height:10px;margin-top:0;border:1px solid #1a1e2d17}.palette-edit .palette-colors{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.palette-status{font-size:11px;color:var(--blue)}
+.highlight-fields{padding:0;margin:0;border:0;min-width:0}.highlight-brush{margin-top:13px;border:1px solid var(--line);border-radius:8px;padding:9px 10px}.highlight-brush summary{cursor:pointer;font-size:12px;font-weight:700}.highlight-brush .range{margin-top:8px}.brush-cursor.ring::after{content:'';position:absolute;inset:23%;border:1px solid #fff9;border-radius:50%}
+.layer-toolbar{padding:10px 17px 12px;border-bottom:1px solid var(--line);background:#fafbff}.layer-actions .row{margin-bottom:9px}.layer-actions label{gap:7px}.tab-panel{max-height:calc(100dvh - 284px)}@media(max-width:720px){.tab-panel{max-height:none}}
+</style>
+<style>
+:root {
+  --ink:#252626;
+  --muted:#494b4c;
+  --line:#9fa1a2;
+  --paper:#c5c6c6;
+  --ground:#9da4aa;
+  --blue:#35434c;
+  --blue-pale:#e0e4e6;
+  --control-pink:#ff247b;
+  --steel-background:
+    radial-gradient(ellipse 54% 65% at 70% 2%,#fff 0%,#f8fbfdb0 19%,#eef3f54a 52%,transparent 84%),
+    radial-gradient(ellipse 54% 57% at 23% 114%,#f6fafdd9 0%,#dfe8ef63 43%,transparent 84%),
+    linear-gradient(119deg,#565d64 0%,#787f86 24%,#bbc1c6 41%,#dce1e5 54%,#a9b1b8 69%,#6a747d 100%);
+  --steel-face:linear-gradient(141deg,#aeb5bc 0%,#dce1e5 24%,#edf0f2 37%,#b9c0c6 57%,#d0d6db 77%,#9fa9b2 100%);
+  --steel-bar:linear-gradient(180deg,#ffffff85 0%,#f7fafb3b 27%,#e0e8ec12 60%,#47525e22 100%);
+  --steel-control:linear-gradient(151deg,#fafcfd 0%,#e2e7ea 43%,#c0c9d0);
+  --steel-rim:linear-gradient(225deg,#fff 0%,#fff 18%,#afbfc9 35%,#687784 51%,#e6f4fb 72%,#fff 83%,#7d8b98 100%);
+  --panel-shadow:2px -2px 4px #f4fbffb3,-2px 3px 5px #26354185,-4px 10px 18px #2c394752;
+  --numeric:ui-monospace,"SF Mono",Consolas,monospace;
+}
+@media (color-gamut:p3) {
+  :root {--control-pink:color(display-p3 0.917647 0.247059 0.482353)}
+}
+body {
+  min-height:100dvh;
+  background-color:var(--ground);
+  background-image:var(--steel-background);
+  background-attachment:fixed;
+}
+.topbar {
+  height:68px;
+  border-bottom:1px solid #7d8992;
+  background:
+    linear-gradient(180deg,#f9fcff69,#e1e9ed00 54%,#384a5b24),
+    linear-gradient(107deg,#9faab3,#c5ced5 27%,#eaf0f3 60%,#b1bec8);
+  box-shadow:inset 0 1px #fff9,inset 0 -1px #fff4,0 2px 6px #26384742;
+}
+.wordmark {
+  display:block;
+  flex:none;
+  width:clamp(148px,23vw,260px);
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(.6px -1px 1px #f8fcffd9) drop-shadow(-.65px 2px 1.35px #263139a1);
+}
+.action-group+.action-group {border-color:#777a7b55}
+.layout {
+  --side-panel-width:clamp(207px,22.5vw,306px);
+  display:grid;
+  grid-template-areas:"left image right";
+  grid-template-columns:var(--side-panel-width) minmax(0,1fr) var(--side-panel-width);
+  align-items:stretch;
+  gap:clamp(9px,1.3vw,19px);
+  height:calc(100dvh - 68px);
+  min-height:535px;
+  padding:clamp(12px,2.2vw,30px);
+  max-width:1920px;
+}
+.workspace,.inspector {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid #8e9ba4;
+  border-color:#f6fafc #d5e0e8 #66737e #86959e;
+  border-radius:16px;
+  background:
+    radial-gradient(ellipse 103% 50% at 108% 2%,#fff 0%,#ffffff98 22%,#f6fbff3e 48%,transparent 83%),
+    radial-gradient(ellipse 88% 40% at -8% 94%,#f3faffba 0%,#eef6fc4a 42%,transparent 88%),
+    var(--steel-face);
+  box-shadow:var(--panel-shadow);
+}
+.workspace::before,.inspector::before,
+.workspace::after,.inspector::after {
+  position:absolute;
+  content:"";
+  z-index:3;
+  pointer-events:none;
+}
+.workspace::before,.inspector::before {
+  inset:0;
+  border-radius:15px;
+  box-shadow:inset -2px 2px 2px #fff,inset -5px 5px 8px #f5fbffd1,inset 4px -5px 8px #33455469;
+}
+.workspace::after,.inspector::after {
+  inset:2px;
+  border-radius:13px;
+  border:1px solid #f6fbffe3;
+}
+@supports (mask-composite:exclude) {
+  .workspace::after,.inspector::after {
+    border:0;
+    padding:1px;
+    background:var(--steel-rim);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+}
+.viewer-slot {grid-area:image;display:grid;place-items:center;min-width:0;min-height:0}
+.workspace {width:100%;container-type:inline-size;transform:translateY(var(--photo-center-offset,0px))}
+.inspector {align-self:center;block-size:min(100%,800px)}
+.inspector-left {grid-area:left}
+.inspector-right {grid-area:right}
+.panel-title,.canvas-header,.canvas-footer {
+  flex:none;
+  margin:0;
+  padding-inline:clamp(10px,1.25vw,17px);
+  background:var(--steel-bar);
+  border-bottom:1px solid #6275843d;
+  text-shadow:0 1px #fff8;
+}
+.panel-title {
+  min-height:47px;
+  padding-block:0;
+  gap:7px;
+  color:#262828;
+}
+.window-context {
+  min-width:0;
+  flex:none;
+  margin-left:auto;
+  padding:4px 8px;
+  overflow:hidden;
+  border:1px solid #a51b53;
+  border-radius:999px;
+  color:#241016;
+  background:var(--control-pink);
+  box-shadow:inset 0 1px #ffffff90;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.1;
+  text-shadow:none;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.canvas-header {min-height:47px;justify-content:flex-end}
+.canvas-footer {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  gap:4px;
+  padding:7px 8px 8px;
+  border-top:1px solid #696b6b6b;
+  border-bottom:0;
+}
+.zoom-deck {
+  width:min(100%,max(148px,var(--zoom-span,100%)));
+  margin:0;
+}
+.zoom-caption,.canvas-info {display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+.zoom-caption {color:#303232;font-size:11px;font-weight:700}
+.zoom-readout {margin-left:auto;color:#373a3a;font:700 11px/1 var(--numeric);white-space:nowrap}
+.zoom-caption .btn {min-height:21px;padding-inline:5px;font-size:10px}
+.canvas-info {width:100%}
+.stage {
+  position:relative;
+  display:block;
+  flex:none;
+  height:clamp(210px,45dvh,410px);
+  min-height:0;
+  border:0;
+  background:linear-gradient(153deg,#424951,#2b3137 47%,#24292d);
+  box-shadow:inset 1px 3px 9px #0d141bad,inset -1px -1px 3px #dce5eb23;
+  scrollbar-color:#939696 #393b3b;
+}
+.stage.dragging {box-shadow:inset 0 0 0 3px #e2eeee,inset 0 2px 8px #131717}
+.stage-center {
+  width:max-content;
+  height:max-content;
+  min-width:100%;
+  min-height:100%;
+  padding:clamp(8px,1.15vw,15px);
+}
+.frame {
+  outline:1px solid #b9bcbc9e;
+  box-shadow:0 0 0 3px #242626,0 8px 22px #151717ac;
+}
+.empty {color:#e7e9e9}
+.empty p {margin:10px 0 0;font-size:14px;font-weight:650}
+.dimensions,.range output {font-family:var(--numeric)}
+.dimensions {font-size:10px;white-space:nowrap}
+.stage-help {display:flex;overflow:hidden}
+.btn,.row select {
+  border-color:#a6a8a8 #a6a8a8 #8d8f8f #9c9e9e;
+  border-radius:999px;
+  background:var(--steel-control);
+  box-shadow:inset -1px 1px 0 #ffffffda,inset 1px -1px 2px #64676724,-1px 2px 2px #45474738;
+  color:var(--ink);
+}
+.btn.plain {border-color:transparent;background:#f8f9f921;box-shadow:none}
+.btn:hover:not(:disabled),.btn.plain:hover:not(:disabled) {
+  border-color:#838787;
+  background:linear-gradient(#fff,#dbdddd);
+}
+.btn[aria-pressed=true],.btn.active,.btn[aria-pressed=true]:hover:not(:disabled) {
+  border-color:#919696;
+  color:#293233;
+  background:linear-gradient(#a7abab,#d9dddd 82%);
+  box-shadow:inset 1px 2px 3px #44494959,0 1px 0 #f5f7f7cc;
+}
+.topbar .btn:hover:not(:disabled),
+.topbar .btn:focus-visible,
+.topbar .btn:active:not(:disabled),
+.topbar .btn[aria-pressed=true],
+.empty .btn:is(:hover,:focus-visible,:active),
+.btn[data-tool][aria-pressed=true],.btn[data-tool][aria-pressed=true]:hover:not(:disabled) {
+  color:#241016;
+  background:var(--control-pink);
+  border-color:#a51b53;
+  box-shadow:inset -1px 1px #ffffffb0,0 2px 3px #5321395c;
+}
+.topbar .btn:active:not(:disabled),.topbar .btn[aria-pressed=true] {box-shadow:inset 0 2px 3px #73183b70,0 1px 0 #fff8}
+.topbar .btn.icon-only,.empty .btn.icon-only {width:37px;min-height:37px;padding:0}
+.empty .btn:focus-visible {outline-color:#e3ebf2}
+.tabs {
+  flex:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+  padding:6px 9px;
+  border-bottom:1px solid #85878738;
+  background:#5c5e5e0d;
+  box-shadow:inset 0 1px 2px #3b3d3d15;
+}
+.tab {
+  padding:7px 3px;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#454747;
+  text-shadow:0 1px #fff8;
+}
+.tab:hover {color:#242626;background:#eceeeeb3}
+.tab[aria-selected=true] {
+  color:#241016;
+  border-color:#a51b53;
+  background:var(--control-pink);
+  box-shadow:inset -1px 1px #fff,-1px 1px 2px #45494947;
+  text-shadow:none;
+}
+.tab-panel {
+  flex:1;
+  min-height:0;
+  max-height:none;
+  padding-inline:clamp(10px,1.25vw,17px);
+  scrollbar-width:thin;
+  scrollbar-color:#838787 transparent;
+}
+.layer-toolbar {
+  flex:none;
+  padding:10px clamp(10px,1.25vw,17px);
+  border-color:#999b9b42;
+  background:#fafafa20;
+}
+.layer-list {
+  display:grid;
+  gap:4px;
+  max-height:clamp(110px,29dvh,280px);
+  padding:0;
+  margin:0 0 7px;
+  overflow:auto;
+  list-style:none;
+  scrollbar-width:thin;
+  scrollbar-color:#838787 transparent;
+}
+.layer-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:1px;
+  min-height:32px;
+  border:1px solid #8e999b65;
+  border-radius:11px;
+  background:#fbfcfd59;
+}
+.layer-row[data-active] {
+  border-color:#9c1c50;
+  background:var(--control-pink);
+  box-shadow:inset 0 1px 0 #ffffff8c,0 1px 2px #4f253338;
+}
+.layer-row button {
+  min-width:0;
+  min-height:30px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#303333;
+}
+.layer-row[data-active] button {color:#241016}
+.layer-row button:hover:not(:disabled) {background:#fff5}
+.layer-row button:focus-visible {outline-offset:-2px}
+.layer-select {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 5px 0 8px;
+  font-size:12px;
+  font-weight:650;
+  text-align:left;
+}
+.layer-select span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer-rename {display:grid;place-items:center;width:29px;padding:0}
+.layer-name-input {
+  grid-column:1/-1;
+  width:calc(100% - 8px);
+  min-width:0;
+  height:26px;
+  margin:2px 4px;
+  padding:0 6px;
+  border:1px solid #9a7e89;
+  border-radius:6px;
+  background:#fdfafb;
+  color:var(--ink);
+  font-size:12px;
+}
+.layer-name-input:focus-visible {outline-offset:0}
+#add-object {width:100%;min-height:31px;color:#323737}
+.group h2,.group legend {color:#303232;text-shadow:0 1px #fff8}
+.row select {
+  --select-fill:var(--steel-control);
+  appearance:none;
+  flex:none;
+  min-width:105px;
+  min-height:32px;
+  padding:5px 23px 5px 10px;
+  background:
+    linear-gradient(45deg,transparent 45%,currentColor 50% 62%,transparent 67%) right 13px center/5px 5px no-repeat,
+    linear-gradient(-45deg,transparent 45%,currentColor 50% 62%,transparent 67%) right 9px center/5px 5px no-repeat,
+    var(--select-fill);
+  line-height:1.2;
+  cursor:pointer;
+}
+.row select:focus,.row select:active {
+  --select-fill:var(--control-pink);
+  border-color:#a51b53;
+  color:#241016;
+}
+.row select option {color:var(--ink);background:#f4f6f7}
+.window-context {max-width:76px}
+.group {border-color:#7e82823b}
+.group {padding-block:14px}
+.group p,.hint {overflow-wrap:anywhere}
+.group h2 {line-height:1.25}
+.info-trigger {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:21px;
+  height:21px;
+  padding:0;
+  border:1px solid #7d858a;
+  border-radius:50%;
+  background:var(--steel-control);
+  box-shadow:inset 0 1px #fff,0 1px 2px #353d4433;
+  color:#30383e;
+  font:700 13px/1 Georgia,serif;
+}
+.info-trigger:hover,.info-trigger[aria-expanded=true] {
+  background:var(--control-pink);
+  border-color:#a51b53;
+  color:#241016;
+}
+.group-heading > .info-trigger {margin-inline-start:auto}
+.selection-settings {position:relative}
+.selection-settings summary {padding-inline-end:27px}
+.selection-settings > .info-trigger {position:absolute;inset:12px 0 auto auto}
+.group .info-tip {
+  position:fixed;
+  inset:auto;
+  margin:0;
+  padding:9px 11px;
+  max-width:min(255px,calc(100vw - 20px));
+  border:1px solid #f6f9fa;
+  border-radius:10px;
+  background:#303941;
+  box-shadow:0 4px 13px #27303865;
+  color:#f9fbfc;
+  font-size:12px;
+  line-height:1.4;
+}
+.tool-grid .btn {min-width:0;padding:5px;line-height:1.16;white-space:normal}
+.preset,.background-tile,.highlight-brush {
+  border-color:#aeb0b0;
+  background:#edeef0a6;
+  box-shadow:inset -1px 1px 0 #ffffffbe,0 1px 1px #41474717;
+}
+.preset[aria-pressed=true],.background-tile[aria-pressed=true] {
+  border-color:#555a5a;
+  box-shadow:inset 0 0 0 1px #828888,0 1px 0 #f9fafa;
+  background:#f3f5f5;
+}
+.preset .swatch,.background-tile .swatch,.palette-strip {box-shadow:inset 0 0 0 1px #23262629}
+.palette-select .preset:hover:not([aria-pressed=true]),.background-tile:hover:not([aria-pressed=true]) {
+  border-color:#777e7e;
+  background:#f8f9f9;
+}
+.palette-select,.backgrounds {grid-template-columns:minmax(0,1fr);gap:4px}
+.palette-select .preset,.background-tile {display:block;padding:2px;border-radius:8px}
+.palette-select .preset .swatch,.background-tile .swatch {display:block;height:15px;border-radius:5px}
+.palette-select .preset[aria-pressed=true],.background-tile[aria-pressed=true] {
+  border-color:var(--control-pink);
+  box-shadow:inset 0 0 0 1px var(--control-pink),0 1px 0 #f9fafa;
+}
+.palette-toggle {display:flex;width:100%;min-height:23px;margin:6px 0 0;padding:0}
+.palette-toggle[aria-expanded=true] .icon {transform:rotate(180deg)}
+#more-palettes {margin-top:5px}
+.highlight-swatch {
+  display:flex;
+  min-height:27px;
+  margin-top:9px;
+  border:2px solid #f4f6f7;
+  border-radius:8px;
+  box-shadow:0 0 0 1px #999fa3,inset 0 0 0 1px #23262629;
+}
+#auto-settings:disabled .highlight-swatch {opacity:.55}
+.highlight-swatch label {position:relative;flex:1;min-width:0}
+.highlight-swatch input[type=color] {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.highlight-swatch label:has(input:focus-visible) {outline:2px solid #35434c;outline-offset:-2px;border-radius:5px}
+.palette-edit-heading {display:flex;align-items:baseline;justify-content:space-between;gap:4px;margin-bottom:8px}
+.palette-edit .palette-edit-heading h3 {margin:0}
+.palette-color-name {font-size:11px;font-weight:650;color:#51303c}
+.palette-edit .palette-colors {grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.palette-edit .palette-colors input[type=color] {
+  width:min(100%,48px);
+  height:auto;
+  aspect-ratio:1;
+  padding:0;
+  border-color:#9aa0a3;
+  border-radius:8px;
+  background:var(--steel-control);
+  box-shadow:inset 0 1px #fff,0 1px 2px #29313954;
+}
+.palette-edit .palette-colors input[type=color]::-webkit-color-swatch-wrapper {padding:3px}
+.palette-edit .palette-colors input[type=color]::-webkit-color-swatch {border-radius:5px}
+.palette-edit .palette-colors input[type=color]::-moz-color-swatch {margin:3px;border:0;border-radius:5px}
+.range output {border:1px solid #abafaf;color:#383d3d;background:#eeefefb8}
+input[type=range] {
+  --fader-slot:linear-gradient(90deg,var(--control-pink) 0 var(--value,50%),#3e4242 var(--value,50%) 100%);
+  --fader-cap:
+    linear-gradient(#606a71,#333a40 55%,#7a858c) center/2px 12px no-repeat,
+    linear-gradient(165deg,#f9fcff 0%,#d1dbe2 29%,#f0f3f5 46%,#a8b4bc 61%,#82919a 92%);
+  width:100%;
+  margin:3px 0 0;
+  display:block;
+  height:30px;
+  padding:0;
+  appearance:none;
+  cursor:ew-resize;
+  background:
+    repeating-linear-gradient(90deg,#5b5e5e91 0 1px,transparent 1px 11px) center calc(50% - 8px)/calc(100% - 18px) 3px no-repeat,
+    repeating-linear-gradient(90deg,#5b5e5e91 0 1px,transparent 1px 11px) center calc(50% + 8px)/calc(100% - 18px) 3px no-repeat;
+}
+input[type=range]:disabled {cursor:default}
+input[type=range]::-webkit-slider-runnable-track {
+  height:5px;
+  border:1px solid #595d5d;
+  border-radius:3px;
+  background:var(--fader-slot);
+  box-shadow:inset 0 1px 2px #171a1a9e,0 1px 0 #f7f8f8e0;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  width:22px;
+  height:23px;
+  margin-top:-10px;
+  border:1px solid #77858e;
+  border-color:#fafcfd #bdc9d1 #56626d #94a1aa;
+  border-radius:4px;
+  background:var(--fader-cap);
+  box-shadow:inset -1px 1px 1px #fff,inset 1px -2px 3px #42505b6e,-1px 2px 3px #27313b90;
+}
+input[type=range]::-moz-range-track {
+  height:3px;
+  border:1px solid #595d5d;
+  border-radius:3px;
+  background:var(--fader-slot);
+  box-shadow:inset 0 1px 2px #171a1a9e,0 1px 0 #f7f8f8e0;
+}
+input[type=range]::-moz-range-progress {background:transparent}
+input[type=range]::-moz-range-thumb {
+  width:20px;
+  height:21px;
+  border:1px solid #77858e;
+  border-color:#fafcfd #bdc9d1 #56626d #94a1aa;
+  border-radius:4px;
+  background:var(--fader-cap);
+  box-shadow:inset -1px 1px 1px #fff,inset 1px -2px 3px #42505b6e,-1px 2px 3px #27313b90;
+}
+.switch {
+  background:#a6aaaa;
+  box-shadow:inset 0 1px 2px #4448487f,0 1px #f7f8f896;
+}
+.switch:checked {background:var(--control-pink)}
+.switch::after {background:linear-gradient(#fff,#d0d3d3);box-shadow:0 1px 2px #2529296b}
+.notice {background:#353939;border-color:#858a8a;color:#f5f7f7}
+@media (any-pointer:fine) {
+  :root {
+    --monray-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M4 3l2 20 4.7-5.1 4.2 7.7 3.8-2-4.2-7.7 7-.6z' fill='%23ff247b' stroke='%23404b55' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M4 3l2 20 4.7-5.1 4.2 7.7 3.8-2-4.2-7.7 7-.6z' fill='%23ff247b' stroke='%23e3ebf2' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,default;
+    --monray-hand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M10 15V5a2 2 0 0 1 4 0v7a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3c0 3.2-1.6 6.1-3.5 8h-10L5 17a2.1 2.1 0 0 1 3-3z' fill='%23ff247b' stroke='%23404b55' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M10 15V5a2 2 0 0 1 4 0v7a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3c0 3.2-1.6 6.1-3.5 8h-10L5 17a2.1 2.1 0 0 1 3-3z' fill='%23ff247b' stroke='%23e3ebf2' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 12 3,pointer;
+    --monray-crosshair:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3v6m0 7v6M3 12.5h6m7 0h6' fill='none' stroke='%23404b55' stroke-width='5.4' stroke-linecap='round'/%3E%3Cpath d='M12.5 3v6m0 7v6M3 12.5h6m7 0h6' fill='none' stroke='%23e3ebf2' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M12.5 3v6m0 7v6M3 12.5h6m7 0h6' fill='none' stroke='%23ff247b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12,crosshair;
+    --monray-resize:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='25' viewBox='0 0 29 25'%3E%3Cpath d='M3 12.5l6-5v3h11v-3l6 5-6 5v-3H9v3z' fill='%23ff247b' stroke='%23404b55' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M3 12.5l6-5v3h11v-3l6 5-6 5v-3H9v3z' fill='%23ff247b' stroke='%23e3ebf2' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 14 12,ew-resize;
+    cursor:var(--monray-arrow);
+  }
+  a[href],button:not(:disabled),select:not(:disabled),summary,
+  input:is([type=color],[type=checkbox]):not(:disabled) {cursor:var(--monray-hand)}
+  button:disabled,input:disabled,input[type=range]:disabled,select:disabled {cursor:var(--monray-arrow)}
+  input[type=range]:not(:disabled) {cursor:var(--monray-resize)}
+  .frame.editing canvas {cursor:var(--monray-crosshair)}
+  .brush-cursor {
+    border-color:var(--control-pink);
+    box-shadow:0 0 0 1px #e3ebf2,0 0 0 2px #404b5590;
+  }
+}
+.topbar-brand,.topbar-controls,.site-nav {display:flex;align-items:center;gap:8px}
+.topbar-brand {flex:none}
+.topbar-controls {min-width:0;flex-wrap:wrap;justify-content:flex-end;column-gap:18px}
+.wordmark-link {display:block;flex:none;border-radius:6px}
+.site-nav a,.about-actions a {text-decoration:none}
+.site-nav .btn {min-height:33px;padding-inline:12px}
+.site-nav a[aria-current=page],.about-actions .portfolio-link {
+  border-color:#a51b53;
+  background:var(--control-pink);
+  color:#241016;
+  box-shadow:inset -1px 1px #ffffffb0,0 2px 3px #5321395c;
+}
+.about-actions .portfolio-link:hover {
+  border-color:#8f1645;
+  background:color-mix(in srgb,var(--control-pink),white 16%);
+}
+.topbar-brand a:focus-visible,.site-nav a:focus-visible,.about-actions a:focus-visible {
+  outline:2px solid #35434c;
+  outline-offset:3px;
+}
+.about-view,.works-view {
+  display:grid;
+  place-items:center;
+  min-height:calc(100dvh - 68px);
+  padding:clamp(16px,4vw,48px);
+}
+.about-view:focus,.works-view:focus,.layout:focus {outline:none}
+.about-sheet,.works-sheet {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,1080px);
+  border:1px solid;
+  border-color:#f7fbfd #e0e9ef #687580 #8d9ba4;
+  border-radius:21px;
+  background:radial-gradient(ellipse at 86% 0%,#fbfdffbb,transparent 58%),var(--steel-face);
+  box-shadow:inset -2px 2px 3px #fff,inset 3px -4px 11px #4d5e6d54,var(--panel-shadow);
+}
+.about-sheet {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,5vw,72px);
+  padding:clamp(16px,4.2vw,58px);
+}
+.works-sheet {padding:clamp(17px,3vw,34px)}
+.works-title {
+  margin:0 0 .45em;
+  color:#222a32;
+  font:italic 900 clamp(32px,5.7vw,72px)/1 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.035em;
+  text-shadow:0 1px #fbfcfdc7;
+}
+.works-title span {color:#c41159}
+.works-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,16px);
+}
+.work-tile:first-child {grid-column:span 2;grid-row:span 2}
+.work-tile {
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:4px;
+  aspect-ratio:1;
+  overflow:hidden;
+  border:1px solid #e3eaee;
+  border-radius:13px;
+  background:#303941;
+  box-shadow:0 0 0 1px #687784,0 4px 8px #2c39475e;
+}
+.work-tile:hover,.work-tile:focus-visible {
+  border-color:var(--control-pink);
+  box-shadow:0 0 0 2px var(--control-pink),0 4px 8px #2c39475e;
+}
+.work-tile img {display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.work-dialog {
+  padding:6px;
+  overflow:visible;
+  border:1px solid #e3eaee;
+  border-radius:16px;
+  background:#303941;
+  box-shadow:0 0 0 1px #687784,0 14px 30px #15212ca6;
+}
+.work-dialog::backdrop {background:#151c26bd}
+.work-dialog img {display:block;max-width:calc(100vw - 42px);max-height:85dvh;border-radius:10px}
+.work-dialog .btn {
+  position:absolute;
+  inset:10px 10px auto auto;
+  width:34px;
+  padding:0;
+  min-height:34px;
+}
+.work-dialog .btn .icon {stroke-width:2.4}
+.about-name {
+  margin:0;
+  color:#222a32;
+  font:italic 900 clamp(60px,10.3vw,142px)/.79 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.035em;
+  text-shadow:0 1px #fbfcfdc7;
+}
+.about-name span {
+  display:block;
+  color:#c41159;
+  margin-inline-start:.04em;
+}
+.about-intro {
+  max-width:32ch;
+  margin:clamp(23px,3.8vw,42px) 0 0;
+  color:#252d34;
+  font-size:clamp(15px,1.9vw,20px);
+  line-height:1.55;
+}
+.about-intro+.about-intro {margin-top:.55em}
+.about-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:clamp(15px,2.7vw,28px);
+}
+.about-actions .btn {gap:12px;min-height:43px;padding-inline:16px;font-size:13px;font-weight:720}
+.about-disclosure {
+  margin:clamp(20px,3.3vw,38px) 0 0;
+  color:#424d55;
+  font-size:12px;
+  line-height:1.45;
+}
+.about-portrait {
+  margin:0;
+  padding:6px;
+  overflow:hidden;
+  border:1px solid #c9d2d7;
+  border-radius:16px;
+  background:#303941;
+  box-shadow:0 0 0 1px #687784,inset 0 2px 4px #0e151b,0 7px 16px #2c39476b;
+}
+.about-portrait img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1128/1394;
+  border-radius:10px;
+}
+@media(max-width:1100px) {
+  .stage-help {display:none}
+}
+@media(min-width:850px) {.compare-label {display:inline}}
+@container (max-width:325px) {.compare-label {display:none}}
+@media(max-width:720px) {
+  .topbar {height:auto}
+  .layout {
+    height:auto;
+    min-height:0;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"image image" "left right";
+  }
+  .stage {max-height:clamp(238px,63dvh,525px)}
+  .workspace {transform:none}
+  .inspector {align-self:stretch;block-size:auto;min-height:238px}
+  .tab-panel {flex:none}
+}
+@media(max-width:520px) {
+  .layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"image" "left" "right"}
+  .inspector {min-height:0}
+  .window-context {max-width:128px}
+}
+@media(max-width:600px) {
+  .topbar-controls {justify-content:flex-start;row-gap:6px}
+  .site-nav .btn {padding-inline:9px}
+  .about-view,.works-view {padding:16px 13px 24px}
+  .works-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-sheet {grid-template-columns:minmax(0,1fr);gap:20px;padding:23px}
+  .about-name {font-size:clamp(58px,18vw,97px)}
+  .about-intro {margin-top:22px}
+  .about-disclosure {margin-top:17px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 6"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-2h5L16 6"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18m3-12 3 3-3 3m-6-6-3 3 3 3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 9-7 1-3 7L5 3Z"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="m5 16-1 4 4-1L19 8l-3-3L5 16Zm9-9 3 3"/></symbol>
+</defs></svg>
+<header class="topbar">
+  <div class="topbar-brand">
+  <a class="btn icon-only" id="editor-back" href="#about" aria-label="Вернуться на страницу «Обо мне»" title="Вернуться на страницу «Обо мне»" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+  </a>
+  <a class="wordmark-link" href="#about" aria-label="MONRAY — обо мне">
+  <svg class="wordmark" viewBox="0 0 326 76" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wordmark-steel" x1="0" y1="0" x2=".28" y2="1">
+        <stop stop-color="#b6c0c7"/>
+        <stop offset=".34" stop-color="#dae0e3"/>
+        <stop offset=".67" stop-color="#a1aab2"/>
+        <stop offset="1" stop-color="#c5cdd1"/>
+      </linearGradient>
+      <filter id="wordmark-emboss" x="-10%" y="-25%" width="120%" height="155%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.75" result="relief"/>
+        <feDiffuseLighting in="relief" surfaceScale="6" diffuseConstant="1.16" lighting-color="#edf4f9" result="shade">
+          <feDistantLight azimuth="310" elevation="55"/>
+        </feDiffuseLighting>
+        <feComposite in="shade" in2="SourceAlpha" operator="in" result="clippedShade"/>
+        <feBlend in="SourceGraphic" in2="clippedShade" mode="multiply" result="metal"/>
+        <feSpecularLighting in="relief" surfaceScale="6" specularConstant=".75" specularExponent="13" lighting-color="#fff" result="shine">
+          <feDistantLight azimuth="310" elevation="42"/>
+        </feSpecularLighting>
+        <feComposite in="shine" in2="SourceAlpha" operator="in" result="clippedShine"/>
+        <feBlend in="metal" in2="clippedShine" mode="screen"/>
+      </filter>
+    </defs>
+    <g fill="url(#wordmark-steel)" fill-rule="evenodd" filter="url(#wordmark-emboss)">
+      <path d="M5 46c5 1 11-2 15-8l13-18c3-4 12-5 15-2 2 2 1 5 0 9l-3 10 16-15c5-5 15-7 19-4 4 2 3 6 0 12L68 49c-2 3 0 4 4 3l8-4-1 5c-6 5-13 8-20 8-8 0-10-4-6-10l13-23-23 23c-3 3-10 4-12 1-1-2 0-4 1-7l5-16-13 17c-5 7-11 11-17 11-7 0-8-7-2-11z"/>
+      <path d="M104 17c18 0 29 7 28 17-1 13-21 25-42 25-16 0-25-6-24-15 1-12 19-27 38-27zm-1 7c-11 1-23 11-24 20-1 5 4 8 11 8 12 0 26-10 28-19 1-6-6-10-15-9z"/>
+      <path d="M120 45c5 0 9-4 13-10l9-13c4-5 12-6 16-3 2 2 3 5 3 8l2 17 9-15c2-3 2-5-1-5l-5 1c1-5 8-8 14-8 8 0 10 5 6 11l-17 26c-4 6-14 7-17 1-1-2-1-5-2-9l-2-13-8 12c-6 9-12 13-19 13l-6-2z"/>
+      <path d="M178 25c7-6 17-8 32-8 16 0 22 4 20 11-1 7-9 12-21 14 2 3 6 9 10 10 3 1 6-1 9-3l1 4c-4 4-10 7-17 7-10 0-14-6-18-14h-3l-5 8c-3 4-8 5-15 4-3 0-4-3-2-5l18-27c-4 0-7 1-10 2zm19 1-7 12c11 0 23-5 25-11 1-3-2-4-8-4-3 0-7 1-10 3z"/>
+      <path d="M220 50c5-1 10-5 15-10l19-19c5-5 14-7 19-3 3 3 3 7 2 12l-3 18c-1 4 2 5 7 3l3 2c-4 4-10 7-17 7-8 0-11-3-10-8l1-5h-15l-6 6c-4 4-10 6-15 5-5-1-5-6 0-8zm28-10h10l2-12z"/>
+      <path d="M274 26c3-5 11-9 18-9 6 0 8 3 8 8l-1 12 13-15c4-4 11-6 14-3 2 2 0 5-3 7l-21 21-7 12c-5 8-12 14-23 15-8 1-14-2-14-6 0-3 4-4 7-3 5 2 10 0 14-6l7-12 1-16c0-4-2-5-5-4l-7 3z"/>
+    </g>
+  </svg>
+  </a>
+  </div>
+  <div class="topbar-controls">
+  <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
+    <a class="btn" id="nav-about" href="#about" aria-current="page">Обо мне</a>
+    <a class="btn" id="nav-editor" href="#editor">Инструмент</a>
+    <a class="btn" id="nav-works" href="#works">Другие работы</a>
+  </nav>
+  <div class="actions" id="editor-actions" hidden>
+    <div class="action-group">
+      <button class="btn icon-only" id="upload" aria-label="Загрузить фото" title="Загрузить фото"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></button>
+      <button class="btn icon-only" id="camera" aria-label="Камера" title="Камера" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button class="btn" id="capture" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Сделать снимок</button>
+    </div>
+    <div class="action-group">
+      <button class="btn icon-only" id="undo" disabled aria-label="Отменить" title="Отменить последнее действие (⌘/Ctrl+Z)"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="btn" id="save" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Сохранить PNG</button>
+    </div>
+  </div>
+  </div>
+</header>
+<main class="about-view" id="about-view" aria-labelledby="about-name" tabindex="-1">
+  <article class="about-sheet">
+    <div>
+      <h1 class="about-name" id="about-name">maria <span>chenk</span></h1>
+      <p class="about-intro">Графический дизайнер. Обучаюсь на 1-м курсе бакалавриата Школы дизайна в Центральном университете. Продолжаю развиваться в сфере дизайна.</p>
+      <p class="about-intro">MONRAY — мой инструмент для экспериментов с фотографией.</p>
+      <div class="about-actions">
+        <a class="btn portfolio-link" href="https://www.behance.net/f9b1648d" target="_blank" rel="noopener">Мое портфолио</a>
+        <a class="btn" href="#editor">Инструмент</a>
+      </div>
+      <p class="about-disclosure">Мини-сайт и редактор созданы с помощью ИИ.</p>
+    </div>
+    <figure class="about-portrait">
+      <img src="maria-chenk.png" width="1128" height="1394" alt="Портрет maria chenk">
+    </figure>
+  </article>
+</main>
+<main class="works-view" id="works-view" aria-labelledby="works-title" tabindex="-1" hidden>
+  <section class="works-sheet">
+    <h1 class="works-title" id="works-title">Другие <span>работы</span></h1>
+    <div class="works-grid">
+      <button class="work-tile" type="button" aria-haspopup="dialog">
+        <img src="generated_images/Изображение ChatGPT 20 дек. 2026 г., 20_34_56.png" width="1254" height="1254" alt="Стальная орхидея с розовой подсветкой" loading="lazy">
+      </button>
+      <button class="work-tile" type="button" aria-haspopup="dialog">
+        <img src="generated_images/exec-6926d3b4-4184-4837-8855-3aff28ff801c.png" width="1312" height="1199" alt="Портрет в ярко-розовой глянцевой рамке" loading="lazy">
+      </button>
+      <button class="work-tile" type="button" aria-haspopup="dialog">
+        <img src="generated_images/exec-d744742f-0e89-419a-80e5-cbfcf0b3cde1.png" width="1254" height="1254" alt="Зеркальный торт с вишней" loading="lazy">
+      </button>
+      <button class="work-tile" type="button" aria-haspopup="dialog">
+        <img src="generated_images/maria-chenk.png" width="1254" height="1254" alt="Спиральная раковина с неоново-розовой подсветкой" loading="lazy">
+      </button>
+      <button class="work-tile" type="button" aria-haspopup="dialog">
+        <img src="Плюшевый мишка среди вязаных кораллов.png" width="1254" height="1254" alt="Плюшевый мишка среди вязаных кораллов" loading="lazy">
+      </button>
+    </div>
+  </section>
+</main>
+<dialog class="work-dialog" id="work-dialog" aria-label="Просмотр работы">
+  <img id="work-preview" alt="">
+  <form method="dialog">
+    <button class="btn" type="submit" aria-label="Закрыть просмотр" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </form>
+</dialog>
+<main class="layout" id="editor-view" aria-label="Фоторедактор MONRAY" tabindex="-1" hidden>
+  <div class="viewer-slot" id="viewer-slot">
+    <section class="workspace" id="workspace" aria-label="Предпросмотр изображения">
+      <div class="canvas-header">
+        <div class="canvas-actions"><button class="btn" id="compare" aria-label="Показать оригинал" aria-pressed="false" title="Сравнить с оригиналом" disabled><svg class="icon small" aria-hidden="true"><use href="#i-compare"/></svg><span class="compare-label">Оригинал</span></button></div>
+      </div>
+      <div class="stage" id="stage"><div class="stage-center">
+        <div class="frame" id="frame" hidden><canvas id="preview" role="img" aria-label="Предпросмотр обработки"></canvas><canvas id="overlay" aria-hidden="true"></canvas><span id="brush-cursor" class="brush-cursor" hidden></span></div>
+        <div class="empty" id="empty">
+          <button class="btn icon-only" id="upload-empty" type="button" aria-labelledby="upload-empty-label"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></button>
+          <p id="upload-empty-label">Загрузить изображение</p>
+        </div>
+      </div></div>
+      <div class="canvas-footer" id="canvas-footer">
+        <div class="zoom-deck">
+          <div class="zoom-caption">
+            <label for="image-zoom">Масштаб</label>
+            <output for="image-zoom" class="zoom-readout" id="zoom-readout">100%</output>
+            <button class="btn plain" id="zoom-fit" type="button" title="Вписать изображение" disabled>Вписать</button>
+          </div>
+          <input id="image-zoom" type="range" min="50" max="400" value="100" title="Масштаб относительно вписанного фото. Можно менять колёсиком над фото." disabled>
+        </div>
+        <div class="canvas-info">
+          <span class="dimensions" id="dimensions">—</span>
+          <span class="stage-help"><svg class="icon small" aria-hidden="true"><use href="#i-cursor"/></svg><span id="stage-help">Сравните эффект с оригиналом</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <aside class="inspector inspector-left" aria-labelledby="layers-heading">
+    <div class="panel-title" id="layers-heading">Слои</div>
+    <div class="layer-toolbar">
+      <ul class="layer-list" id="layer-list" aria-label="Слои изображения"></ul>
+      <button class="btn" id="add-object" aria-label="Добавить объект"><svg class="icon small" aria-hidden="true"><use href="#i-plus"/></svg>Объект</button>
+      <template id="layer-row-template">
+        <li class="layer-row">
+          <button type="button" class="layer-select"><svg class="icon small" aria-hidden="true"><use href="#i-image"/></svg><span></span></button>
+          <button type="button" class="layer-rename"><svg class="icon small" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+          <input type="text" class="layer-name-input" aria-label="Название слоя" maxlength="60" hidden>
+        </li>
+      </template>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Слои и фон">
+      <button class="tab" type="button" role="tab" id="tab-area" aria-selected="true" aria-controls="panel-area">Область</button>
+      <button class="tab" type="button" role="tab" id="tab-background" aria-selected="false" aria-controls="panel-background" tabindex="-1">Фон</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-area" aria-labelledby="tab-area">
+      <div class="group" id="frame-area">
+        <div class="group-heading">
+          <h2><label for="frame-visible">Эффекты кадра</label></h2>
+          <p class="info-tip" id="frame-hint" data-label="О выделении объектов" role="tooltip" popover="manual">Добавьте объект, чтобы обработать часть фото отдельно.</p>
+          <input id="frame-visible" class="switch" type="checkbox" checked>
+        </div>
+      </div>
+      <div id="object-area" hidden>
+        <div class="group layer-actions">
+          <div class="row"><label for="object-visible">Показывать слой</label><input id="object-visible" class="switch" type="checkbox" checked></div>
+          <button class="text-button" id="remove-object">Удалить слой объекта</button>
+        </div>
+        <div class="group">
+          <div class="group-heading">
+            <h2>Выделение</h2>
+            <p class="info-tip" id="selection-hint" data-label="О добавлении к выделению" role="tooltip" popover="manual">Нажмите «+», чтобы добавить несколько участков кликами.</p>
+            <button class="text-button" id="clear-selection">Очистить</button>
+          </div>
+          <div class="tool-grid">
+            <div class="click-selection">
+              <button class="btn" data-tool="select">Выделить кликом</button>
+              <button class="btn icon-only" data-tool="select-add" aria-label="Добавить выделение" title="Добавить выделение кликом"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+            <button class="btn" data-tool="mask-add">Добавить кистью</button>
+            <button class="btn" data-tool="mask-remove">Убрать кистью</button>
+          </div>
+          <label class="row subheading" for="show-mask"><span>Подсветить выделение</span><input id="show-mask" class="switch" type="checkbox" checked></label>
+        </div>
+        <details class="group selection-settings" open>
+          <summary>Размер и границы выделения</summary>
+          <p class="info-tip" id="selection-size-hint" data-label="О чувствительности к цвету" role="tooltip" popover="manual">При высокой чувствительности клик захватывает больше соседних оттенков.</p>
+          <div data-range="clickRadius" data-label="Радиус выделения кликом" data-min="2" data-max="100" data-unit=" %"></div>
+          <div data-range="clickSensitivity" data-label="Чувствительность к цвету" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="selectionSize" data-label="Расширение / сжатие контура" data-min="-12" data-max="12" data-unit=" %" data-signed></div>
+          <div data-range="selectionBlur" data-label="Размытие границы выделения" data-min="0" data-max="12" data-unit=" %"></div>
+        </details>
+        <details class="group selection-settings" open>
+          <summary>Кисть и ластик выделения</summary>
+          <p class="info-tip" id="mask-brush-hint" data-label="О параметрах кисти выделения" role="tooltip" popover="manual">Параметры применяются к следующим мазкам кисти и ластика.</p>
+          <div data-range="maskSize" data-label="Размер кисти" data-min="1" data-max="45" data-unit=" %"></div>
+          <div data-range="brushHardness" data-label="Жёсткость кисти" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="brushFeather" data-label="Растушёвка кисти" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="brushBlur" data-label="Размытие кисти" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="brushSharpness" data-label="Резкость края кисти" data-min="0" data-max="100" data-unit=" %"></div>
+        </details>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-background" aria-labelledby="tab-background" hidden>
+      <div class="group">
+        <h2>Библиотека фонов</h2><div class="backgrounds" id="backgrounds" role="group" aria-label="Готовые фоны"></div>
+        <button class="btn full" id="upload-background"><svg class="icon small" aria-hidden="true"><use href="#i-upload"/></svg>Загрузить свой фон</button>
+        <p id="custom-name" hidden></p>
+      </div>
+      <div class="group">
+        <div class="group-heading">
+          <h2><label for="through">Сквозь изображение</label></h2>
+          <p class="info-tip" id="through-hint" data-label="О прозрачности светлых участков" role="tooltip" popover="manual">Снизьте порог, чтобы фон проступал через большее количество участков. Шахматная сетка показывает прозрачность PNG.</p>
+          <input id="through" class="switch" type="checkbox" data-key="through">
+        </div>
+        <div data-range="threshold" data-label="Порог светлых участков" data-min="0" data-max="100" data-unit=" %"></div>
+        <div data-range="throughStrength" data-label="Видимость фона" data-min="0" data-max="100" data-unit=" %"></div>
+      </div>
+      <div class="group">
+        <div class="group-heading">
+          <h2><label for="behind">За объектом</label></h2>
+          <p class="info-tip" id="behind-hint" data-label="О замене фона за объектом" role="tooltip" popover="manual">Выделите объект на вкладке «Область», чтобы заменить фон вокруг него.</p>
+          <input id="behind" class="switch" type="checkbox" data-key="behind">
+        </div>
+        <div data-range="behindStrength" data-label="Степень замены" data-min="0" data-max="100" data-unit=" %"></div>
+      </div>
+    </div>
+  </aside>
+  <aside class="inspector inspector-right" aria-labelledby="treatment-heading">
+    <div class="panel-title"><span id="treatment-heading">Обработка</span><span class="window-context" id="effect-target">Весь кадр</span></div>
+    <div class="tabs" role="tablist" aria-label="Обработка фото">
+      <button class="tab" type="button" role="tab" id="tab-tone" aria-selected="true" aria-controls="panel-tone">Тон и свет</button>
+      <button class="tab" type="button" role="tab" id="tab-effects" aria-selected="false" aria-controls="panel-effects" tabindex="-1">Эффекты</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-tone" aria-labelledby="tab-tone">
+      <div class="group">
+        <div class="group-heading"><h2>Градиенты</h2><span class="palette-status" id="palette-custom" hidden>Своя палитра</span></div>
+        <div class="palette-select" id="palettes" role="group" aria-label="Готовые градиенты"></div>
+        <div class="palette-select" id="more-palettes" role="group" aria-label="Дополнительные градиенты" hidden></div>
+        <button class="btn palette-toggle" id="palette-toggle" type="button" aria-expanded="false" aria-controls="more-palettes" aria-label="Показать остальные градиенты" title="Показать остальные градиенты"><svg class="icon small" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="palette-edit">
+          <div class="palette-edit-heading"><h3>Настройка цвета</h3><span class="palette-color-name" id="palette-color-name" aria-hidden="true" hidden></span></div>
+          <div class="palette-strip" id="palette-strip" aria-hidden="true"></div>
+          <div class="palette-colors" id="palette-colors" role="group" aria-label="Настройка цвета">
+            <input type="color" data-key="shadow" aria-label="Тени">
+            <input type="color" data-key="mid" aria-label="Полутона">
+            <input type="color" data-key="light" aria-label="Свет">
+            <input type="color" data-key="accent" aria-label="Акцент">
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-heading"><h2>Коррекция</h2><button class="text-button" id="reset-tone">Сбросить</button></div>
+        <div data-range="brightness" data-label="Яркость" data-min="-100" data-max="100" data-signed></div>
+        <div data-range="contrast" data-label="Контраст" data-min="-100" data-max="100" data-signed></div>
+        <div data-range="highlights" data-label="Светлые участки" data-min="-100" data-max="100" data-signed></div>
+        <div data-range="hue" data-label="Цветовой тон" data-min="-180" data-max="180" data-unit="°" data-signed></div>
+        <div data-range="xray" data-label="Уровень обработки" data-min="0" data-max="100" data-unit=" %"></div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-effects" aria-labelledby="tab-effects" hidden>
+      <div class="group">
+        <h2>Цветовой фильтр</h2>
+        <div class="row"><label for="filter">Фильтр</label><select id="filter" data-key="filter"><option value="none">Без фильтра</option><option value="mono">Монохром</option><option value="sepia">Сепия</option><option value="negative">Негатив</option><option value="cool">Холодный</option></select></div>
+        <div data-range="filterStrength" data-label="Сила фильтра" data-min="0" data-max="100" data-unit=" %"></div>
+      </div>
+      <div class="group">
+        <div class="group-heading"><h2><label for="auto">Автоматические блики</label></h2><input id="auto" class="switch" type="checkbox" data-key="auto"></div>
+        <fieldset class="highlight-fields" id="auto-settings" aria-label="Настройки автоматических бликов">
+          <div class="row"><label for="auto-fill">Заливка бликов</label><select id="auto-fill" data-key="autoFill"><option value="solid">Однотонная</option><option value="gradient">Градиент</option></select></div>
+          <div class="highlight-swatch" id="auto-color-swatch">
+            <label><input id="auto-color" type="color" data-key="accent" aria-label="Цвет бликов" title="Цвет бликов"></label>
+            <label id="auto-end-label" hidden><input type="color" data-key="autoEnd" aria-label="Светлый край бликов" title="Светлый край бликов"></label>
+          </div>
+          <div data-range="autoStrength" data-label="Сила бликов" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="autoTransparency" data-label="Прозрачность" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="autoFeather" data-label="Растушевка" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="autoHardness" data-label="Жесткость" data-min="0" data-max="100" data-unit=" %"></div>
+        </fieldset>
+      </div>
+      <div class="group">
+        <div class="group-heading"><h2>Ручные блики</h2><button class="text-button" id="clear-light">Стереть всё</button></div>
+        <div class="segment"><button class="btn" data-tool="light-add">Рисовать</button><button class="btn" data-tool="light-remove">Ластик</button></div>
+        <div class="row subheading"><label for="light-fill">Заливка кисти</label><select id="light-fill" data-key="lightFill"><option value="solid">Однотонная</option><option value="gradient">Градиент</option></select></div>
+        <div class="highlight-swatch" id="brush-color-swatch">
+          <label><input id="brush-color" type="color" data-key="brushColor" aria-label="Цвет кисти" title="Цвет кисти"></label>
+          <label hidden><input type="color" data-key="lightEnd" aria-label="Конец мазка" title="Конец мазка"></label>
+        </div>
+        <details class="highlight-brush" open>
+          <summary>Параметры кисти и ластика</summary>
+          <div class="row subheading"><label for="light-tip">Форма кисти</label><select id="light-tip" data-key="lightTip"><option value="round">Круглая</option><option value="flat">Плоская</option><option value="ring">Кольцо</option></select></div>
+          <div data-range="lightSize" data-label="Размер кисти" data-min="1" data-max="45" data-unit=" %"></div>
+          <div data-range="lightTransparency" data-label="Прозрачность" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="lightHardness" data-label="Жесткость" data-min="0" data-max="100" data-unit=" %"></div>
+          <div data-range="lightFeather" data-label="Растушевка" data-min="0" data-max="100" data-unit=" %"></div>
+        </details>
+        <div data-range="lightStrength" data-label="Сила бликов" data-min="0" data-max="100" data-unit=" %"></div>
+        <div data-range="lightLayerFeather" data-label="Растушевка" data-min="0" data-max="12" data-unit=" %"></div>
+      </div>
+      <div class="group">
+        <h2>Фактура</h2>
+        <div data-range="grain" data-label="Зерно" data-min="0" data-max="100" data-unit=" %"></div>
+        <div data-range="halftone" data-label="Халфтон" data-min="0" data-max="100" data-unit=" %"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+<input id="photo-input" type="file" accept="image/*" hidden><input id="background-input" type="file" accept="image/*" hidden>
+<video class="camera-raw" id="video" autoplay muted playsinline aria-hidden="true"></video>
+<div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const mix = (a, b, t) => a + (b - a) * t;
+function smooth(min, max, value) {
+  const t = clamp((value - min) / (max - min));
+  return t * t * (3 - 2 * t);
+}
+const presets = {
+  xray:      {name:'Рентген',        shadow:'#08123f', mid:null,      light:'#e6f7ff', accent:'#ff7029'},
+  infrared:  {name:'Инфракрасный',   shadow:'#2a0a3b', mid:null,      light:'#ffe9d0', accent:'#fa4658'},
+  cyan:      {name:'Цианотипия',     shadow:'#071e37', mid:null,      light:'#d4fdf0', accent:'#41f4b3'},
+  ice:       {name:'Лёд',           shadow:'#131b45', mid:'#2e88c6', light:'#e2fbff', accent:'#80cfff'},
+  amber:     {name:'Янтарь',        shadow:'#2b1421', mid:'#c76019', light:'#fff1ad', accent:'#ffbc3d'},
+  sunset:    {name:'Закат',         shadow:'#231440', mid:'#c44762', light:'#ffd3a0', accent:'#ffaf43'},
+  neon:      {name:'Неон',          shadow:'#160d3b', mid:'#973eea', light:'#c7ff75', accent:'#ff58bd'},
+  lavender:  {name:'Лаванда',       shadow:'#261946', mid:'#9576c5', light:'#f7e6ff', accent:'#f098b8'},
+  moss:      {name:'Мох',           shadow:'#142c26', mid:'#628449', light:'#e6edb8', accent:'#dca15b'},
+  copper:    {name:'Медь',          shadow:'#142734', mid:'#a34f35', light:'#ffdbaf', accent:'#ef925a'},
+  ocean:     {name:'Океан',         shadow:'#0a1f3a', mid:'#007e86', light:'#c9f8dd', accent:'#4be2cb'},
+  graphite:  {name:'Графит',        shadow:'#16171a', mid:'#777880', light:'#f5f3ed', accent:'#d3d4d7'}
+};
+const paletteKeys = ['shadow','mid','light','accent'];
+const backgrounds = {
+  transparent:{name:'Прозрачный', swatch:'conic-gradient(#dcdfe9 25%,#f8f8fb 0 50%,#dcdfe9 0 75%,#f8f8fb 0) 0 0/12px 12px'},
+  blue:{name:'Кобальт', swatch:'radial-gradient(at 75% 20%,#657eff,#243fca 62%,#091747)'},
+  warm:{name:'Закат', swatch:'linear-gradient(145deg,#27214a,#c85972 48%,#ffb477 78%,#ffedd0)'},
+  paper:{name:'Бумага', swatch:'linear-gradient(150deg,#fffdfa,#eee7d9 72%,#ccbfae)'}
+};
+const defaults = {
+  shadow:presets.xray.shadow, mid:presets.xray.mid, light:presets.xray.light, accent:presets.xray.accent,
+  brightness:0, contrast:12, highlights:4, hue:0, xray:100,
+  maskSize:11, lightSize:9, brushColor:'#ff6e36', lightStrength:72,
+  lightFill:'solid', lightEnd:'#f8df72', lightTip:'round', lightTransparency:0,
+  lightHardness:65, lightFeather:34, lightLayerFeather:0,
+  clickRadius:100, clickSensitivity:50, selectionSize:0, selectionBlur:0,
+  brushHardness:70, brushFeather:60, brushBlur:12, brushSharpness:0,
+  auto:true, autoStrength:65, grain:20, halftone:0, filter:'none', filterStrength:65,
+  autoFill:'solid', autoEnd:'#fff0af', autoTransparency:0, autoFeather:50, autoHardness:50,
+  background:'transparent', through:false, threshold:66, throughStrength:100, behind:false, behindStrength:100
+};
+const neutralColor = {brightness:0,contrast:0,highlights:0,hue:0,xray:0,grain:0,halftone:0,filter:'none',auto:false};
+const frameOnly = new Set(['background','behind','behindStrength']);
+let frameLayer = makeLayer(0);
+let objectLayers = [], activeLayerId = 0, nextObjectId = 1;
+let photo = null, background = null, clickSource = null;
+let refinedMasks = new WeakMap();
+const softenedHighlights = new WeakMap();
+let stream = null, cameraPending = false, cameraRequest = 0, sourceRequest = 0, backgroundRequest = 0;
+let sourcePixels = null, backgroundCache = null, layerCache = new WeakMap();
+let activePanel = 'tone', tool = '', compare = false, showMask = true, zoom = 1, frameRequest = 0;
+let fittedWidth = 0, fittedHeight = 0;
+let stroke = null, noticeTimer = 0, saving = false;
+const history = [];
+const preview = $('preview');
+const previewContext = preview.getContext('2d');
+const overlay = $('overlay');
+const overlayContext = overlay.getContext('2d');
+const video = $('video');
+const zoomFader = $('image-zoom');
+
+function makeLayer(id) {
+  const settings = id ? {...defaults,...neutralColor} : {...defaults};
+  const name = id ? `Объект ${id}` : 'Весь кадр';
+  return {id,name,settings,visible:true,selection:null,selectionActions:[],selectionNeedsReplay:false,lights:null};
+}
+function findLayer(id) {
+  return id === 0 ? frameLayer : objectLayers.find(layer => layer.id === id);
+}
+function currentLayer() {
+  return stream ? frameLayer : findLayer(activeLayerId) || frameLayer;
+}
+function selectLayer(id) {
+  if (stream || id === activeLayerId) return;
+  activeLayerId = id;
+  tool = '';
+  updateBrushCursor();
+  refresh();
+}
+function createLayerRow(id) {
+  const row = $('layer-row-template').content.firstElementChild.cloneNode(true);
+  row.dataset.layerId = id;
+  const select = row.querySelector('.layer-select');
+  const rename = row.querySelector('.layer-rename');
+  const input = row.querySelector('.layer-name-input');
+  if (id) select.querySelector('use').setAttribute('href','#i-cursor');
+  function startRename() {
+    const layer = findLayer(id);
+    if (!layer || rename.disabled) return;
+    input.value = layer.name;
+    select.hidden = rename.hidden = true;
+    input.hidden = false;
+    input.focus();
+    input.select();
+  }
+  function finishRename(save,returnFocus) {
+    if (input.hidden) return;
+    const name = input.value.trim();
+    const layer = findLayer(id);
+    input.hidden = true;
+    select.hidden = rename.hidden = false;
+    if (save && layer && name && name !== layer.name) {
+      checkpoint();
+      layer.name = name;
+      updateActions();
+    }
+    if (returnFocus) select.focus();
+  }
+  select.addEventListener('click',() => selectLayer(id));
+  select.addEventListener('dblclick',startRename);
+  select.addEventListener('keydown',event => {
+    if (event.key !== 'F2') return;
+    event.preventDefault();
+    startRename();
+  });
+  rename.addEventListener('click',startRename);
+  input.addEventListener('blur',() => finishRename(true,false));
+  input.addEventListener('keydown',event => {
+    if (event.key !== 'Enter' && event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    finishRename(event.key === 'Enter',true);
+  });
+  return row;
+}
+function updateLayerList(active) {
+  const list = $('layer-list');
+  const rows = new Map(Array.from(list.children,row => [Number(row.dataset.layerId),row]));
+  const layers = [frameLayer,...objectLayers];
+  for (const [index,layer] of layers.entries()) {
+    const row = rows.get(layer.id) || createLayerRow(layer.id);
+    const position = list.children[index] || null;
+    if (row !== position) list.insertBefore(row,position);
+    rows.delete(layer.id);
+    const selected = layer.id === active.id;
+    row.toggleAttribute('data-active',selected);
+    const select = row.querySelector('.layer-select');
+    const rename = row.querySelector('.layer-rename');
+    const label = select.querySelector('span');
+    if (label.textContent !== layer.name) label.textContent = layer.name;
+    select.title = layer.name;
+    select.setAttribute('aria-pressed',selected);
+    rename.setAttribute('aria-label',`Переименовать слой «${layer.name}»`);
+    rename.title = 'Переименовать слой';
+    select.disabled = rename.disabled = Boolean(stream);
+  }
+  for (const row of rows.values()) row.remove();
+}
+function fieldSettings(key) {
+  return frameOnly.has(key) ? frameLayer.settings : currentLayer().settings;
+}
+function rgb(hex) { return [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)); }
+function hexColor(channels) {
+  return '#' + channels.map(channel => Math.round(channel).toString(16).padStart(2,'0')).join('');
+}
+function tonalPalette(palette) {
+  const shadow = rgb(palette.shadow);
+  const light = rgb(palette.light);
+  const ceiling = Math.max(...shadow);
+  const middle = palette.mid ? rgb(palette.mid) : shadow.map((channel,index) => {
+    const hueLight = ceiling > 0 ? channel/ceiling*240 : 65;
+    return mix(hueLight,light[index],0.19);
+  });
+  return {shadow,middle,light};
+}
+function writeTonalColor(palette,tone,output,offset=0) {
+  const lower = smooth(0,0.59,tone);
+  const upper = smooth(0.39,1,tone);
+  for (let channel=0;channel<3;channel++) {
+    output[offset+channel] = mix(
+      mix(palette.shadow[channel],palette.middle[channel],lower),palette.light[channel],upper
+    );
+  }
+}
+function paletteGradient(palette) {
+  const tones = tonalPalette(palette);
+  const color = [0,0,0];
+  const samples = [];
+  for (let step=0;step<=16;step++) {
+    writeTonalColor(tones,step/16,color);
+    samples.push(hexColor(color));
+  }
+  return `linear-gradient(90deg,${samples.join(',')})`;
+}
+function makeCanvas(width,height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+function duplicateLayer(layer,width,height) {
+  const canvas = makeCanvas(width,height);
+  if (layer) canvas.getContext('2d').drawImage(layer,0,0,width,height);
+  return canvas;
+}
+function fitSize(width,height,limit) {
+  const scale = Math.min(1,limit/Math.max(width,height));
+  return [Math.max(1,Math.round(width*scale)),Math.max(1,Math.round(height*scale))];
+}
+function drawCover(context,image,width,height) {
+  const sourceWidth = image.naturalWidth || image.width;
+  const sourceHeight = image.naturalHeight || image.height;
+  const scale = Math.max(width/sourceWidth,height/sourceHeight);
+  const left = (sourceWidth-width/scale)/2;
+  const top = (sourceHeight-height/scale)/2;
+  context.drawImage(image,left,top,width/scale,height/scale,0,0,width,height);
+}
+function loadImage(url) {
+  return new Promise((resolve,reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = url;
+  });
+}
+async function readFile(file) {
+  if (!file) return null;
+  const url = URL.createObjectURL(file);
+  try { return await loadImage(url); } finally { URL.revokeObjectURL(url); }
+}
+function notify(message) {
+  clearTimeout(noticeTimer);
+  $('notice').textContent = message;
+  $('notice').hidden = false;
+  noticeTimer = setTimeout(() => {$('notice').hidden = true;},4300);
+}
+function checkpoint() {
+  const snapshot = layer => ({...layer,settings:{...layer.settings}});
+  history.push({
+    frameLayer:snapshot(frameLayer),objectLayers:objectLayers.map(snapshot),
+    activeLayerId,nextObjectId,photo,background
+  });
+  if (history.length > 24) history.shift();
+  updateActions();
+}
+function setSettings(changes) {
+  const entries = Object.entries(changes);
+  if (!entries.some(([key,value]) => fieldSettings(key)[key] !== value)) return;
+  checkpoint();
+  for (const [key,value] of entries) fieldSettings(key)[key] = value;
+  refresh();
+}
+function restore() {
+  const previous = history.pop();
+  if (!previous) return;
+  sourceRequest++;
+  backgroundRequest++;
+  stroke = null;
+  closeCamera();
+  const changedPhoto = previous.photo !== photo;
+  ({frameLayer,objectLayers,activeLayerId,nextObjectId,photo,background} = previous);
+  tool = '';
+  updateBrushCursor();
+  backgroundCache = null;
+  layerCache = new WeakMap();
+  if (changedPhoto) configurePhoto();
+  refresh();
+}
+function configurePhoto() {
+  zoom = 1;
+  compare = false;
+  sourcePixels = null;
+  clickSource = null;
+  refinedMasks = new WeakMap();
+  backgroundCache = null;
+  const size = photo ? fitSize(photo.width,photo.height,1100) : [1,1];
+  [preview.width,preview.height] = size;
+  [overlay.width,overlay.height] = size;
+  updateLayout();
+}
+function usesBrush() {
+  return tool.startsWith('mask-') || tool.startsWith('light-');
+}
+function setCanvasHint() {
+  const hints = {select:'Кликните по объекту на изображении','select-add':'Кликайте по участкам, чтобы добавить их к выделению','mask-add':'Рисуйте область на изображении','mask-remove':'Сотрите лишние части выделения','light-add':'Рисуйте блики на изображении','light-remove':'Сотрите ручные блики'};
+  $('stage-help').textContent = compare ? 'Показан оригинал' : stream ? 'Сделайте снимок, чтобы работать кистью' : photo && tool ? hints[tool] : photo ? 'Сравните эффект с оригиналом' : 'Перетащите фото на холст';
+}
+function setPhoto(image,name) {
+  closeCamera();
+  checkpoint();
+  photo = {image,name,width:image.naturalWidth || image.width,height:image.naturalHeight || image.height};
+  objectLayers = [];
+  activeLayerId = 0;
+  nextObjectId = 1;
+  frameLayer.lights = null;
+  stroke = null;
+  tool = '';
+  layerCache = new WeakMap();
+  configurePhoto();
+  refresh();
+}
+async function openPhoto(file) {
+  if (!file) return;
+  const request = ++sourceRequest;
+  try {
+    const image = await readFile(file);
+    if (request === sourceRequest) setPhoto(image,file.name);
+  } catch {
+    if (request === sourceRequest) notify('Не удалось открыть изображение. Попробуйте PNG, JPEG или WebP.');
+  }
+}
+async function openBackground(file) {
+  if (!file) return;
+  const request = ++backgroundRequest;
+  try {
+    const image = await readFile(file);
+    if (request !== backgroundRequest) return;
+    checkpoint();
+    background = {image,name:file.name};
+    frameLayer.settings.background = 'custom';
+    backgroundCache = null;
+    refresh();
+  } catch {
+    if (request === backgroundRequest) notify('Не удалось открыть выбранный фон.');
+  }
+}
+function updateLayout() {
+  if ($('editor-view').hidden) return;
+  const live = Boolean(stream);
+  const hasImage = Boolean(photo || live);
+  $('frame').hidden = !hasImage;
+  $('empty').hidden = hasImage;
+  const width = live ? video.videoWidth : photo?.width;
+  const height = live ? video.videoHeight : photo?.height;
+  $('dimensions').textContent = width && height ? `${width} × ${height} px` : '—';
+  const workspace = $('workspace');
+  const stage = $('stage');
+  if (!hasImage) {
+    workspace.style.width = '';
+    workspace.style.removeProperty('--zoom-span');
+    stage.style.height = '';
+    return;
+  }
+  const slot = $('viewer-slot');
+  const stagePadding = getComputedStyle(stage.firstElementChild);
+  const paddingX = parseFloat(stagePadding.paddingLeft)+parseFloat(stagePadding.paddingRight);
+  const paddingY = parseFloat(stagePadding.paddingTop)+parseFloat(stagePadding.paddingBottom);
+  const headerHeight = workspace.querySelector('.canvas-header').getBoundingClientRect().height;
+  const footerHeight = $('canvas-footer').getBoundingClientRect().height;
+  const chromeHeight = 2*Math.max(headerHeight,footerHeight)+2;
+  const maxStage = parseFloat(getComputedStyle(stage).maxHeight) || slot.clientHeight-chromeHeight;
+  const maxWidth = Math.max(1,slot.clientWidth-paddingX-4);
+  const maxHeight = Math.max(1,maxStage-paddingY-2);
+  const fit = Math.min(maxWidth/preview.width,maxHeight/preview.height,1);
+  fittedWidth = Math.max(1,Math.floor(preview.width*fit));
+  fittedHeight = Math.max(1,Math.floor(preview.height*fit));
+  const windowWidth = Math.min(slot.clientWidth,Math.max(210,Math.ceil(fittedWidth+paddingX+4)));
+  workspace.style.width = `${windowWidth}px`;
+  workspace.style.setProperty('--zoom-span',`${fittedWidth}px`);
+  workspace.style.setProperty('--photo-center-offset',`${(footerHeight-headerHeight)/2}px`);
+  stage.style.height = `${Math.ceil(fittedHeight+paddingY+2)}px`;
+  updateZoomView();
+}
+function setFaderProgress(control,value) {
+  const min = Number(control.min);
+  const max = Number(control.max);
+  control.style.setProperty('--value',`${100*(value-min)/(max-min)}%`);
+}
+function updateZoomView() {
+  const frame = $('frame');
+  frame.style.width = `${Math.max(1,Math.round(fittedWidth*zoom))}px`;
+  frame.style.height = `${Math.max(1,Math.round(fittedHeight*zoom))}px`;
+  const value = Math.round(zoom*100);
+  zoomFader.value = value;
+  zoomFader.setAttribute('aria-valuetext',`${value} процентов от вписанного размера`);
+  setFaderProgress(zoomFader,value);
+  $('zoom-readout').textContent = `${value}%`;
+  $('zoom-fit').disabled = zoom === 1;
+}
+function updateActions() {
+  const hasImage = Boolean(photo || stream);
+  const canEdit = Boolean(photo && !stream && !compare);
+  const layer = currentLayer();
+  const hasObject = Boolean(layer.id);
+  const canReplaceBackground = !stream && objectLayers.some(object => object.visible && object.selection);
+  const showObject = canEdit && hasObject;
+  const frame = frameLayer.settings;
+  updateLayerList(layer);
+  $('effect-target').textContent = layer.name;
+  $('effect-target').title = layer.name;
+  $('add-object').disabled = !canEdit;
+  $('frame-area').hidden = hasObject;
+  $('object-area').hidden = !hasObject;
+  $('frame-visible').checked = frameLayer.visible;
+  $('object-visible').checked = layer.visible;
+  $('object-visible').disabled = !showObject;
+  $('remove-object').disabled = !showObject;
+  $('undo').disabled = history.length === 0;
+  $('save').disabled = !hasImage || saving;
+  $('compare').disabled = !hasImage;
+  $('compare').setAttribute('aria-pressed',compare);
+  $('compare').setAttribute('aria-label',compare ? 'Показать эффект' : 'Показать оригинал');
+  $('compare').querySelector('.compare-label').textContent = compare ? 'Эффект' : 'Оригинал';
+  zoomFader.disabled = !hasImage;
+  $('zoom-fit').disabled = !hasImage || zoom === 1;
+  $('capture').hidden = !stream;
+  const camera = $('camera');
+  const cameraLabel = cameraPending ? 'Отменить запуск камеры' : stream ? 'Закрыть камеру' : 'Камера';
+  camera.setAttribute('aria-pressed',Boolean(stream));
+  camera.setAttribute('aria-label',cameraLabel);
+  camera.title = cameraLabel;
+  $('clear-selection').disabled = !showObject || !layer.selectionActions.length && !layer.selection;
+  $('clear-light').disabled = !canEdit || !layer.lights;
+  $('frame').classList.toggle('editing',Boolean(canEdit && tool));
+  setCanvasHint();
+  for (const button of all('[data-tool]')) {
+    button.disabled = !canEdit || !hasObject && !button.dataset.tool.startsWith('light-');
+    button.setAttribute('aria-pressed',button.dataset.tool === tool);
+  }
+  $('behind').disabled = !canReplaceBackground;
+  $('field-behindStrength').disabled = !frame.behind || !canReplaceBackground;
+  $('behind-hint').textContent = canReplaceBackground ? 'Фон заменяется вокруг выделений на видимых слоях.' : 'Выделите объект на вкладке «Область», чтобы заменить фон вокруг него.';
+}
+function updateField(input) {
+  const key = input.dataset.key;
+  const settings = fieldSettings(key);
+  const value = key === 'mid' && !settings.mid ? hexColor(tonalPalette(settings).middle) : settings[key];
+  if (input.type === 'checkbox') input.checked = value;
+  else input.value = value;
+  if (input.type === 'range') {
+    setFaderProgress(input,value);
+    input.parentElement.querySelector('output').textContent = `${value>0 && input.dataset.signed !== undefined ? '+' : ''}${value}${input.dataset.unit || ''}`;
+  }
+}
+function updateHighlightSwatch(id,fill,solidLabel,gradientLabel) {
+  const swatch = $(id);
+  const [start,end] = swatch.querySelectorAll('input[type=color]');
+  const gradient = fill === 'gradient';
+  const label = gradient ? gradientLabel : solidLabel;
+  start.setAttribute('aria-label',label);
+  start.title = label;
+  end.parentElement.hidden = !gradient;
+  swatch.style.background = gradient
+    ? `linear-gradient(90deg,${start.value},${end.value})`
+    : start.value;
+}
+function refresh() {
+  const {settings} = currentLayer();
+  const frame = frameLayer.settings;
+  for (const input of all('[data-key]')) updateField(input);
+  let usesPreset = false;
+  for (const button of all('[data-palette]')) {
+    const palette = presets[button.dataset.palette];
+    const paletteActive = paletteKeys.every(key => palette[key] === settings[key]);
+    button.setAttribute('aria-pressed',paletteActive);
+    usesPreset ||= paletteActive;
+  }
+  $('palette-custom').hidden = usesPreset;
+  for (const button of all('[data-background]')) button.setAttribute('aria-pressed',button.dataset.background === frame.background);
+  $('palette-strip').style.background = paletteGradient(settings);
+  $('custom-name').hidden = frame.background !== 'custom' || !background;
+  $('custom-name').textContent = background?.name || '';
+  $('upload-background').classList.toggle('active',frame.background === 'custom');
+  const dependentFields = {threshold:!settings.through,throughStrength:!settings.through,filterStrength:settings.filter === 'none'};
+  for (const [key,disabled] of Object.entries(dependentFields)) {
+    for (const input of all(`input[data-key="${key}"]`)) input.disabled = disabled;
+  }
+  $('auto-settings').disabled = !settings.auto;
+  updateHighlightSwatch('auto-color-swatch',settings.autoFill,'Цвет бликов','Тёмный край бликов');
+  updateHighlightSwatch('brush-color-swatch',settings.lightFill,'Цвет кисти','Начало мазка');
+  updateActions();
+  scheduleRender();
+}
+function colorTable(settings) {
+  const palette = tonalPalette(settings);
+  const accent = rgb(settings.accent);
+  const end = rgb(settings.autoEnd);
+  const feather = (settings.autoFeather-50)/100;
+  const hardness = (settings.autoHardness-50)/50;
+  const strength = settings.auto ? settings.autoStrength/100*(1-settings.autoTransparency/100) : 0;
+  const table = new Float32Array(1024*7);
+  for (let n=0;n<1024;n++) {
+    const tone = n/1023;
+    const index = n*7;
+    const glow = smooth(.18-feather*.21,.46+feather*.03,tone) *
+      (1-smooth(.47-feather*.025,.73+feather*.32,tone));
+    const edge = hardness >= 0
+      ? mix(glow,smooth(.22,.78,glow),hardness)
+      : mix(glow,Math.sqrt(glow),-hardness*.65);
+    const transition = settings.autoFill === 'gradient' ? smooth(.23,.68,tone) : 0;
+    writeTonalColor(palette,tone,table,index);
+    table[index+3] = edge*strength;
+    for (let channel=0;channel<3;channel++) {
+      table[index+4+channel] = mix(accent[channel],end[channel],transition);
+    }
+  }
+  return table;
+}
+function pixelsForLayer(layer,width,height) {
+  if (!layer) return null;
+  const cache = layerCache.get(layer);
+  if (cache?.width === width && cache.height === height) return cache.pixels;
+  const copy = duplicateLayer(layer,width,height);
+  const pixels = copy.getContext('2d').getImageData(0,0,width,height).data;
+  layerCache.set(layer,{width,height,pixels});
+  return pixels;
+}
+function pixelsForHighlights(layer,width,height) {
+  const {lights,settings} = layer;
+  const feather = settings.lightLayerFeather;
+  if (!lights || !feather) return pixelsForLayer(lights,width,height);
+  let cached = softenedHighlights.get(lights);
+  if (cached?.feather !== feather) {
+    const canvas = makeCanvas(lights.width,lights.height);
+    const context = canvas.getContext('2d');
+    context.filter = `blur(${Math.min(lights.width,lights.height)*feather/200}px)`;
+    context.drawImage(lights,0,0);
+    cached = {feather,canvas};
+    softenedHighlights.set(lights,cached);
+  }
+  return pixelsForLayer(cached.canvas,width,height);
+}
+function pixelsForBackground(width,height) {
+  const key = frameLayer.settings.background;
+  if (key === 'transparent' || key === 'custom' && !background) return null;
+  if (backgroundCache?.key === key && backgroundCache.width === width && backgroundCache.height === height && backgroundCache.asset === background) return backgroundCache.pixels;
+  const canvas = makeCanvas(width,height);
+  const context = canvas.getContext('2d',{willReadFrequently:true});
+  if (key === 'custom') {
+    drawCover(context,background.image,width,height);
+  } else {
+    let gradient;
+    if (key === 'blue') {
+      gradient = context.createRadialGradient(width*.73,height*.2,0,width*.73,height*.2,Math.hypot(width,height)*.8);
+      gradient.addColorStop(0,'#657eff');
+      gradient.addColorStop(.55,'#243fca');
+      gradient.addColorStop(1,'#091747');
+    } else {
+      gradient = context.createLinearGradient(0,0,width,height);
+      const stops = key === 'warm' ? [[0,'#27214a'],[.48,'#c85972'],[.78,'#ffb477'],[1,'#ffedd0']] : [[0,'#fffdfa'],[.72,'#eee7d9'],[1,'#ccbfae']];
+      for (const [stop,color] of stops) gradient.addColorStop(stop,color);
+    }
+    context.fillStyle = gradient;
+    context.fillRect(0,0,width,height);
+  }
+  const pixels = context.getImageData(0,0,width,height).data;
+  backgroundCache = {key,width,height,asset:background,pixels};
+  return pixels;
+}
+function getSource(image,width,height) {
+  const source = makeCanvas(width,height);
+  const context = source.getContext('2d',{willReadFrequently:true});
+  context.drawImage(image,0,0,width,height);
+  return context.getImageData(0,0,width,height);
+}
+function adjustHighlights(channel,amount) {
+  const headroom = amount > 0 ? Math.max(0,255-channel) : Math.max(0,channel);
+  return channel+amount*headroom;
+}
+function applyEffects(source,output,settings,activeMask,paintedLight,width,height,original=source) {
+  const table = colorTable(settings);
+  const contrast = Math.pow(2,settings.contrast/81);
+  const exposure = settings.brightness/230;
+  const lift = settings.highlights/170;
+  const mixEffect = settings.xray/100;
+  const threshold = settings.threshold/100;
+  const through = settings.through ? settings.throughStrength/100 : 0;
+  const manual = settings.lightStrength/100;
+  const grain = settings.grain*.64;
+  const dot = settings.halftone/124;
+  const filter = settings.filter;
+  const filterMix = settings.filterStrength/100;
+  const angle = settings.hue*Math.PI/180;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const hueMatrix = [
+    .213+.787*c-.213*s,.715-.715*c-.715*s,.072-.072*c+.928*s,
+    .213-.213*c+.143*s,.715+.285*c+.140*s,.072-.072*c-.283*s,
+    .213-.213*c-.787*s,.715-.715*c+.715*s,.072+.928*c+.072*s
+  ];
+  const pixelScale = 1000/Math.max(width,height);
+  for (let y=0;y<height;y++) {
+    for (let x=0;x<width;x++) {
+      const i = (y*width+x)*4;
+      const effect = activeMask ? activeMask[i+3]/255 : 1;
+      if (!effect) continue;
+      const rawR = source[i], rawG = source[i+1], rawB = source[i+2];
+      const base = (rawR*.2126+rawG*.7152+rawB*.0722)/255;
+      const tone = clamp((base-.5)*contrast+.5+exposure);
+      const index = Math.round(tone*1023)*7;
+      const warmth = clamp((rawR-rawB+8)/80);
+      const flare = table[index+3]*(.28+.7*warmth);
+      const offset = (tone-base)*255;
+      let r = mix(mix(rawR+offset,table[index],mixEffect),table[index+4],flare);
+      let g = mix(mix(rawG+offset,table[index+1],mixEffect),table[index+5],flare);
+      let b = mix(mix(rawB+offset,table[index+2],mixEffect),table[index+6],flare);
+      if (settings.hue) {
+        [r,g,b] = [hueMatrix[0]*r+hueMatrix[1]*g+hueMatrix[2]*b,hueMatrix[3]*r+hueMatrix[4]*g+hueMatrix[5]*b,hueMatrix[6]*r+hueMatrix[7]*g+hueMatrix[8]*b];
+      }
+      if (filter !== 'none') {
+        const grey = .2126*r+.7152*g+.0722*b;
+        if (filter === 'mono') {
+          r = mix(r,grey,filterMix); g = mix(g,grey,filterMix); b = mix(b,grey,filterMix);
+        } else if (filter === 'sepia') {
+          r = mix(r,grey*1.16+12,filterMix); g = mix(g,grey*.97+5,filterMix); b = mix(b,grey*.74,filterMix);
+        } else if (filter === 'negative') {
+          r = mix(r,255-r,filterMix); g = mix(g,255-g,filterMix); b = mix(b,255-b,filterMix);
+        } else {
+          r = mix(r,r*.83,filterMix); g = mix(g,g*1.04+4,filterMix); b = mix(b,b*1.07+19,filterMix);
+        }
+      }
+      const px = x*pixelScale, py = y*pixelScale;
+      let texture = 0;
+      if (grain) {
+        const hash = Math.imul(Math.floor(px*1.4)+7,374761393) ^ Math.imul(Math.floor(py*1.4)+11,668265263);
+        const random = (Math.imul(hash^(hash>>>13),1274126177)>>>0)/4294967295-.5;
+        texture = random*grain;
+      }
+      if (dot) {
+        const dx = (px+py*.3)%6.5-3.25;
+        const dy = (py+(width-x)*pixelScale*.3)%6.5-3.25;
+        const radius = .6+2.55*(1-tone);
+        texture -= (1-smooth(radius*.65,radius,Math.hypot(dx,dy)))*dot*110;
+      }
+      const brush = paintedLight ? paintedLight[i+3]/255*manual : 0;
+      r += texture;
+      g += texture;
+      b += texture;
+      if (brush) {
+        r = mix(r,paintedLight[i],brush);
+        g = mix(g,paintedLight[i+1],brush);
+        b = mix(b,paintedLight[i+2],brush);
+      }
+      const originalTone = original === source ? base : (original[i]*.2126+original[i+1]*.7152+original[i+2]*.0722)/255;
+      const correction = lift*smooth(.42,1,originalTone);
+      // Background transparency follows the photo's original light levels.
+      const pass = through && threshold < 1 ? through*smooth(threshold,Math.min(1,threshold+.14),originalTone)*effect : 0;
+      output[i] = mix(rawR,adjustHighlights(r,correction),effect);
+      output[i+1] = mix(rawG,adjustHighlights(g,correction),effect);
+      output[i+2] = mix(rawB,adjustHighlights(b,correction),effect);
+      output[i+3] = source[i+3]*(1-pass);
+    }
+  }
+}
+function filterMaskAxis(input,output,width,height,radius,grow,vertical) {
+  const length = vertical ? height : width;
+  const lines = vertical ? width : height;
+  const step = vertical ? width : 1;
+  const queue = new Int32Array(length);
+  for (let line=0;line<lines;line++) {
+    const offset = vertical ? line : line*width;
+    let head=0, tail=0, next=0;
+    for (let at=0;at<length;at++) {
+      const end = Math.min(length-1,at+radius);
+      while (next <= end) {
+        const value = input[offset+next*step];
+        while (tail > head) {
+          const previous = input[offset+queue[tail-1]*step];
+          if (grow ? previous > value : previous < value) break;
+          tail--;
+        }
+        queue[tail++] = next++;
+      }
+      while (queue[head] < at-radius) head++;
+      output[offset+at*step] = input[offset+queue[head]*step];
+    }
+  }
+}
+function resizeMask(layer,radius,grow) {
+  const {width,height} = layer;
+  const canvas = makeCanvas(width,height);
+  const context = canvas.getContext('2d',{willReadFrequently:true});
+  context.drawImage(layer,0,0);
+  const bitmap = context.getImageData(0,0,width,height);
+  const alpha = new Uint8Array(width*height);
+  const row = new Uint8Array(alpha.length);
+  for (let i=0;i<alpha.length;i++) alpha[i] = bitmap.data[4*i+3];
+  filterMaskAxis(alpha,row,width,height,radius,grow,false);
+  filterMaskAxis(row,alpha,width,height,radius,grow,true);
+  for (let i=0;i<alpha.length;i++) {
+    const offset = 4*i;
+    bitmap.data[offset] = 68;
+    bitmap.data[offset+1] = 204;
+    bitmap.data[offset+2] = 255;
+    bitmap.data[offset+3] = alpha[i];
+  }
+  context.putImageData(bitmap,0,0);
+  return canvas;
+}
+function selectionForRender(layer) {
+  const {selection,settings} = layer;
+  const {selectionSize:size,selectionBlur:blur} = settings;
+  if (!selection || !size && !blur) return selection;
+  const cached = refinedMasks.get(selection);
+  if (cached?.size === size && cached.blur === blur) return cached.canvas;
+  const {width,height} = selection;
+  const shortSide = Math.min(width,height);
+  const radius = Math.round(shortSide*Math.abs(size)/100);
+  let canvas = radius ? resizeMask(selection,radius,size > 0) : selection;
+  if (blur) {
+    const softened = makeCanvas(width,height);
+    const context = softened.getContext('2d');
+    context.filter = `blur(${shortSide*blur/200}px)`;
+    context.drawImage(canvas,0,0);
+    canvas = softened;
+  }
+  refinedMasks.set(selection,{size,blur,canvas});
+  return canvas;
+}
+function compositeBackdrop(pixels,backdrop,masks,behind) {
+  if (!backdrop && !behind) return;
+  for (let i=0;i<pixels.length;i+=4) {
+    let subject = 0;
+    if (behind) {
+      for (const mask of masks) subject = Math.max(subject,mask[i+3]);
+    }
+    const foregroundAlpha = pixels[i+3]/255*(1-behind*(1-subject/255));
+    const backgroundAlpha = backdrop ? backdrop[i+3]/255*(1-foregroundAlpha) : 0;
+    const alpha = foregroundAlpha+backgroundAlpha;
+    if (backgroundAlpha) {
+      for (let channel=0;channel<3;channel++) {
+        const index = i+channel;
+        pixels[index] = (pixels[index]*foregroundAlpha+backdrop[index]*backgroundAlpha)/alpha;
+      }
+    }
+    pixels[i+3] = alpha*255;
+  }
+}
+function renderTo(context,source,width,height,live=false) {
+  const frame = frameLayer.settings;
+  const output = context.createImageData(width,height);
+  if (frameLayer.visible) {
+    const glow = live ? null : pixelsForHighlights(frameLayer,width,height);
+    applyEffects(source.data,output.data,frame,null,glow,width,height);
+  } else {
+    output.data.set(source.data);
+  }
+  const masks = [];
+  let through = frameLayer.visible && frame.through;
+  if (!live) {
+    for (const object of objectLayers) {
+      if (!object.visible || !object.selection) continue;
+      const mask = pixelsForLayer(selectionForRender(object),width,height);
+      const {settings,lights} = object;
+      masks.push(mask);
+      through ||= settings.through;
+      const changesColor = Object.entries(neutralColor).some(([key,value]) => settings[key] !== value);
+      if (!changesColor && !lights && !settings.through) continue;
+      applyEffects(output.data,output.data,settings,mask,pixelsForHighlights(object,width,height),width,height,source.data);
+    }
+  }
+  const behind = frame.behind && masks.length ? frame.behindStrength/100 : 0;
+  const backdrop = through || behind ? pixelsForBackground(width,height) : null;
+  compositeBackdrop(output.data,backdrop,masks,behind);
+  context.putImageData(output,0,0);
+}
+function renderOverlay() {
+  overlayContext.clearRect(0,0,overlay.width,overlay.height);
+  const layer = currentLayer();
+  if (!layer.selection || compare || stream || activePanel !== 'area' || !showMask) return;
+  overlayContext.globalAlpha = .32;
+  overlayContext.drawImage(selectionForRender(layer),0,0,overlay.width,overlay.height);
+  overlayContext.globalAlpha = 1;
+}
+let lastVideoTime = -1;
+let drawLiveFrame = false;
+let liveSource = null;
+let liveContext = null;
+function scheduleRender() {
+  drawLiveFrame = true;
+  if (!frameRequest) frameRequest = requestAnimationFrame(renderPreview);
+}
+function renderPreview() {
+  frameRequest = 0;
+  if (stream) {
+    if (video.readyState >= 2 && (drawLiveFrame || video.currentTime !== lastVideoTime)) {
+      lastVideoTime = video.currentTime;
+      if (!liveSource || liveSource.width !== preview.width || liveSource.height !== preview.height) {
+        liveSource = makeCanvas(preview.width,preview.height);
+        liveContext = liveSource.getContext('2d',{willReadFrequently:true});
+      }
+      if (compare) {
+        previewContext.drawImage(video,0,0,preview.width,preview.height);
+      } else {
+        liveContext.drawImage(video,0,0,preview.width,preview.height);
+        renderTo(previewContext,liveContext.getImageData(0,0,preview.width,preview.height),preview.width,preview.height,true);
+      }
+      drawLiveFrame = false;
+    }
+    frameRequest = requestAnimationFrame(renderPreview);
+  } else if (photo) {
+    renderPendingStroke();
+    let changed = false;
+    for (const layer of objectLayers) changed = rebuildSelection(layer) || changed;
+    if (changed) updateActions();
+    if (!sourcePixels) sourcePixels = getSource(photo.image,preview.width,preview.height);
+    if (compare) previewContext.putImageData(sourcePixels,0,0);
+    else renderTo(previewContext,sourcePixels,preview.width,preview.height);
+  }
+  renderOverlay();
+}
+function updateBrushCursor(event) {
+  const pointer = event || stroke?.event;
+  const cursor = $('brush-cursor');
+  if (!pointer || !usesBrush() || !photo || compare || stream) {
+    cursor.hidden = true;
+    return;
+  }
+  const rect = $('frame').getBoundingClientRect();
+  const {settings} = currentLayer();
+  const mask = tool.startsWith('mask-');
+  const size = settings[mask ? 'maskSize' : 'lightSize']*Math.min(rect.width,rect.height)/100;
+  const tip = mask ? 'round' : settings.lightTip;
+  cursor.style.width = `${size}px`;
+  cursor.style.height = `${size*(tip === 'flat' ? .42 : 1)}px`;
+  cursor.classList.toggle('ring',tip === 'ring');
+  cursor.style.left = `${pointer.clientX-rect.left}px`;
+  cursor.style.top = `${pointer.clientY-rect.top}px`;
+  cursor.hidden = false;
+}
+function coordinates(event,canvas) {
+  const box = $('frame').getBoundingClientRect();
+  return [clamp((event.clientX-box.left)/box.width)*canvas.width,clamp((event.clientY-box.top)/box.height)*canvas.height];
+}
+function makeClickMask(action,settings) {
+  if (!clickSource) {
+    const [width,height] = fitSize(photo.width,photo.height,340);
+    clickSource = getSource(photo.image,width,height);
+  }
+  const {width,height,data:image} = clickSource;
+  const x = Math.min(width-1,Math.floor(action.x*width));
+  const y = Math.min(height-1,Math.floor(action.y*height));
+  const start = y*width+x;
+  if (image[start*4+3] < 30) return;
+  const limit = Math.pow(Math.hypot(width,height)*settings.clickRadius/100,2);
+  const edgeTolerance = 18+settings.clickSensitivity*1.1;
+  const colorTolerance = 32+settings.clickSensitivity*2.5;
+  const reached = new Uint8Array(width*height);
+  const queue = new Int32Array(width*height);
+  let first = 0, last = 1;
+  queue[0] = start;
+  reached[start] = 1;
+  const seed = start*4;
+  function visit(next,current) {
+    if (reached[next]) return;
+    const dx = next%width-x, dy = Math.floor(next/width)-y;
+    if (dx*dx+dy*dy > limit) return;
+    const n = next*4;
+    if (image[n+3] < 30) return;
+    const edge = Math.abs(image[n]-image[current])+Math.abs(image[n+1]-image[current+1])+Math.abs(image[n+2]-image[current+2]);
+    const difference = Math.abs(image[n]-image[seed])+Math.abs(image[n+1]-image[seed+1])+Math.abs(image[n+2]-image[seed+2]);
+    if (edge > edgeTolerance || difference > colorTolerance) return;
+    reached[next] = 1;
+    queue[last++] = next;
+  }
+  while (first<last) {
+    const at = queue[first++];
+    const current = at*4;
+    if (at%width) visit(at-1,current);
+    if (at%width<width-1) visit(at+1,current);
+    if (at>=width) visit(at-width,current);
+    if (at<queue.length-width) visit(at+width,current);
+  }
+  const map = makeCanvas(width,height);
+  const mapContext = map.getContext('2d');
+  const bitmap = mapContext.createImageData(width,height);
+  for (let n=0;n<last;n++) {
+    const i = queue[n]*4;
+    bitmap.data[i] = 68;
+    bitmap.data[i+1] = 204;
+    bitmap.data[i+2] = 255;
+    bitmap.data[i+3] = 255;
+  }
+  mapContext.putImageData(bitmap,0,0);
+  return map;
+}
+function makeSelection(event,add) {
+  const layer = currentLayer();
+  if (!layer.id) return;
+  rebuildSelection(layer);
+  const [x,y] = coordinates(event,{width:1,height:1});
+  const action = {type:'click',x,y};
+  const map = makeClickMask(action,layer.settings);
+  if (!map) return;
+  checkpoint();
+  const combined = duplicateLayer(add ? layer.selection : null,preview.width,preview.height);
+  combined.getContext('2d').drawImage(map,0,0,combined.width,combined.height);
+  layer.selection = combined;
+  layer.selectionActions = [...(add ? layer.selectionActions : []),action];
+  refresh();
+}
+function hasMaskPixels(context,width,height) {
+  const data = context.getImageData(0,0,width,height).data;
+  for (let i=3;i<data.length;i+=4) if (data[i]) return true;
+  return false;
+}
+function paintBrushBands(brush,action,diameter) {
+  const steps = action.reach > action.core ? 14 : 1;
+  let paintedAlpha = 0;
+  for (let step=1;step<=steps;step++) {
+    const position = step/steps;
+    const midpoint = .5+(position-.5)*action.sharpness;
+    const alpha = smooth(0,1,midpoint);
+    if (alpha <= paintedAlpha) continue;
+    brush.globalAlpha = (alpha-paintedAlpha)/(1-paintedAlpha);
+    brush.lineWidth = diameter*mix(action.reach,action.core,(step-.5)/steps);
+    brush.stroke(action.path);
+    paintedAlpha = alpha;
+  }
+}
+function drawStrokeCoverage(coverage,action) {
+  const brush = coverage.getContext('2d');
+  brush.clearRect(0,0,coverage.width,coverage.height);
+  brush.save();
+  brush.scale(1,action.yScale);
+  brush.lineCap = brush.lineJoin = 'round';
+  brush.strokeStyle = '#44ccff';
+  paintBrushBands(brush,action,action.diameter);
+  if (action.tip === 'ring') {
+    brush.globalCompositeOperation = 'destination-out';
+    paintBrushBands(brush,action,action.diameter*.55);
+  }
+  brush.restore();
+}
+function applyMaskStroke(target,action,coverage) {
+  drawStrokeCoverage(coverage,action);
+  const context = target.getContext('2d');
+  context.save();
+  context.globalCompositeOperation = action.erase ? 'destination-out' : 'source-over';
+  if (action.blur) context.filter = `blur(${action.blur}px)`;
+  context.drawImage(coverage,0,0);
+  context.restore();
+}
+function applyLightStroke(target,action,coverage,first,last) {
+  drawStrokeCoverage(coverage,action);
+  if (!action.erase) {
+    const brush = coverage.getContext('2d');
+    let fill = action.color;
+    if (action.endColor) {
+      const dx = last[0]-first[0], dy = last[1]-first[1];
+      const length = Math.hypot(dx,dy);
+      const directionX = length >= 1 ? dx/length : 1;
+      const directionY = length >= 1 ? dy/length : 0;
+      const radius = action.diameter/2;
+      fill = brush.createLinearGradient(
+        first[0]-directionX*radius,first[1]-directionY*radius,
+        last[0]+directionX*radius,last[1]+directionY*radius
+      );
+      fill.addColorStop(0,action.color);
+      fill.addColorStop(1,action.endColor);
+    }
+    brush.save();
+    brush.globalCompositeOperation = 'source-in';
+    brush.fillStyle = fill;
+    brush.fillRect(0,0,coverage.width,coverage.height);
+    brush.restore();
+  }
+  const context = target.getContext('2d');
+  context.save();
+  context.globalCompositeOperation = action.erase ? 'destination-out' : 'source-over';
+  context.globalAlpha = action.opacity;
+  context.drawImage(coverage,0,0);
+  context.restore();
+}
+function rebuildSelection(layer) {
+  if (!layer.selectionNeedsReplay || !photo || stream || stroke?.mask && stroke.target === layer) return false;
+  layer.selectionNeedsReplay = false;
+  const target = makeCanvas(preview.width,preview.height);
+  const context = target.getContext('2d');
+  let coverage = null;
+  for (const action of layer.selectionActions) {
+    if (action.type === 'click') {
+      const map = makeClickMask(action,layer.settings);
+      if (map) context.drawImage(map,0,0,target.width,target.height);
+    } else {
+      coverage ||= makeCanvas(target.width,target.height);
+      applyMaskStroke(target,action,coverage);
+    }
+  }
+  layer.selection = hasMaskPixels(context,target.width,target.height) ? target : null;
+  return true;
+}
+function renderPendingStroke() {
+  if (!stroke?.pending) return;
+  const {layer,context,previous,action,coverage,mask,first,last} = stroke;
+  context.clearRect(0,0,layer.width,layer.height);
+  if (previous) context.drawImage(previous,0,0);
+  if (mask) {
+    applyMaskStroke(layer,action,coverage);
+    refinedMasks.delete(layer);
+  } else {
+    applyLightStroke(layer,action,coverage,first,last);
+    softenedHighlights.delete(layer);
+  }
+  layerCache.delete(layer);
+  stroke.pending = false;
+}
+function startStroke(event) {
+  if (!photo || stream || compare || !tool || stroke || event.button !== 0 || !event.isPrimary) return;
+  event.preventDefault();
+  if (!usesBrush()) {
+    makeSelection(event,tool === 'select-add');
+    return;
+  }
+  const isMask = tool.startsWith('mask');
+  const erase = tool.endsWith('remove');
+  const target = currentLayer();
+  const {settings} = target;
+  if (isMask && !target.id || !isMask && settings.lightTransparency === 100) return;
+  rebuildSelection(target);
+  const previous = isMask ? target.selection : target.lights;
+  if (erase && !previous) return;
+  checkpoint();
+  const layer = makeCanvas(preview.width,preview.height);
+  const context = layer.getContext('2d');
+  const diameter = Math.max(1,settings[isMask?'maskSize':'lightSize']*Math.min(layer.width,layer.height)/100);
+  const first = coordinates(event,layer);
+  const path = new Path2D();
+  const tip = isMask ? 'round' : settings.lightTip;
+  const yScale = tip === 'flat' ? .42 : 1;
+  const [x,y] = first;
+  path.moveTo(x,y/yScale);
+  path.lineTo(x+.25,y/yScale);
+  const action = {type:'brush',path,erase,diameter,tip,yScale};
+  if (isMask) {
+    target.selection = layer;
+    Object.assign(action,{
+      core:.1+.9*settings.brushHardness/100,
+      reach:1+.22*settings.brushFeather/100,
+      sharpness:1+3*settings.brushSharpness/100,
+      blur:diameter*settings.brushBlur/400
+    });
+  } else {
+    target.lights = layer;
+    Object.assign(action,{
+      core:.1+.9*settings.lightHardness/100,
+      reach:1+.26*settings.lightFeather/100,
+      sharpness:1,
+      opacity:1-settings.lightTransparency/100,
+      color:settings.brushColor,
+      endColor:settings.lightFill === 'gradient' ? settings.lightEnd : null
+    });
+  }
+  stroke = {
+    pointer:event.pointerId,layer,target,context,previous,action,first,last:first,event,erase,mask:isMask,
+    coverage:makeCanvas(layer.width,layer.height),pending:true
+  };
+  overlay.setPointerCapture(event.pointerId);
+  refresh();
+}
+function drawStroke(event) {
+  updateBrushCursor(event);
+  if (!stroke || stroke.pointer !== event.pointerId) return;
+  const {layer,action} = stroke;
+  const points = event.getCoalescedEvents?.() || [];
+  for (const point of points.length ? points : [event]) {
+    const [x,y] = coordinates(point,layer);
+    stroke.last = [x,y];
+    action.path.lineTo(x,y/action.yScale);
+  }
+  stroke.pending = true;
+  stroke.event = event;
+  scheduleRender();
+}
+function endStroke(event) {
+  if (stroke?.pointer !== event.pointerId) return;
+  renderPendingStroke();
+  const {layer,target,context,mask,action,erase} = stroke;
+  stroke = null;
+  if (overlay.hasPointerCapture(event.pointerId)) overlay.releasePointerCapture(event.pointerId);
+  if (mask) target.selectionActions = [...target.selectionActions,action];
+  if (erase && !hasMaskPixels(context,layer.width,layer.height)) {
+    if (mask) target.selection = null;
+    else target.lights = null;
+  }
+  refresh();
+}
+function closeCamera() {
+  cameraRequest++;
+  cameraPending = false;
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    configurePhoto();
+  }
+  updateActions();
+}
+async function toggleCamera() {
+  if (stream || cameraPending) {
+    closeCamera();
+    refresh();
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    notify('Камера доступна при открытии редактора через localhost или HTTPS.');
+    return;
+  }
+  sourceRequest++;
+  const request = ++cameraRequest;
+  cameraPending = true;
+  updateActions();
+  try {
+    const feed = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:960}},audio:false});
+    if (request !== cameraRequest) {
+      feed.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream = feed;
+    for (const track of feed.getVideoTracks()) track.addEventListener('ended',() => {
+      if (stream !== feed) return;
+      closeCamera();
+      refresh();
+      notify('Камера отключилась.');
+    });
+    video.srcObject = feed;
+    await video.play();
+    if (request !== cameraRequest) return;
+    cameraPending = false;
+    compare = false;
+    zoom = 1;
+    lastVideoTime = -1;
+    [preview.width,preview.height] = fitSize(video.videoWidth,video.videoHeight,700);
+    [overlay.width,overlay.height] = [preview.width,preview.height];
+    updateLayout();
+    refresh();
+  } catch (error) {
+    if (request !== cameraRequest) return;
+    closeCamera();
+    notify(error.name === 'NotAllowedError' ? 'Разрешите доступ к камере в настройках браузера или загрузите фото.' : error.name === 'NotFoundError' ? 'Камера не найдена. Можно загрузить фото.' : 'Камеру не удалось открыть. Можно загрузить фото.');
+  }
+}
+function snapshot() {
+  if (video.readyState < 2) return null;
+  const canvas = makeCanvas(video.videoWidth,video.videoHeight);
+  canvas.getContext('2d').drawImage(video,0,0);
+  return canvas;
+}
+function capturePhoto() {
+  const image = snapshot();
+  if (image) setPhoto(image,'Снимок с камеры');
+}
+async function savePng() {
+  const live = Boolean(stream);
+  const image = live ? snapshot() : photo?.image;
+  if (!image || saving) return;
+  const filename = live ? 'Снимок с камеры' : photo.name.replace(/\.[^.]+$/,'');
+  saving = true;
+  updateActions();
+  try {
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    const canvas = makeCanvas(width,height);
+    renderPendingStroke();
+    for (const layer of objectLayers) rebuildSelection(layer);
+    renderTo(canvas.getContext('2d'),getSource(image,width,height),width,height,live);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+    if (!blob) throw new Error('Empty export');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${filename}-monray.png`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+    notify('PNG подготовлен к скачиванию.');
+  } catch {
+    notify('Не удалось сохранить PNG. Попробуйте изображение меньшего размера.');
+  } finally {
+    saving = false;
+    updateActions();
+  }
+}
+function activatePanel(name) {
+  if (activePanel === name) return;
+  activePanel = name;
+  tool = '';
+  updateBrushCursor();
+  updateActions();
+  renderOverlay();
+}
+function selectTab(name,focus=false) {
+  hideInfo();
+  const target = $(`tab-${name}`);
+  const tabList = target.closest('[role="tablist"]');
+  for (const button of tabList.querySelectorAll('[role="tab"]')) {
+    const selected = button === target;
+    button.setAttribute('aria-selected',selected);
+    button.tabIndex = selected ? 0 : -1;
+    $(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+  activatePanel(name);
+  if (focus) target.focus();
+}
+function zoomTo(value,point) {
+  const next = clamp(value,Number(zoomFader.min)/100,Number(zoomFader.max)/100);
+  if (next === zoom || zoomFader.disabled) return;
+  const stage = $('stage');
+  const frame = $('frame');
+  const viewport = stage.getBoundingClientRect();
+  const before = frame.getBoundingClientRect();
+  const x = point?.clientX ?? viewport.left+stage.clientWidth/2;
+  const y = point?.clientY ?? viewport.top+stage.clientHeight/2;
+  const imageX = clamp((x-before.left)/before.width);
+  const imageY = clamp((y-before.top)/before.height);
+  zoom = next;
+  updateZoomView();
+  const after = frame.getBoundingClientRect();
+  stage.scrollLeft += after.left+after.width*imageX-x;
+  stage.scrollTop += after.top+after.height*imageY-y;
+  updateBrushCursor(point);
+}
+function createTile(container,key,name,swatch,kind) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = kind === 'palette' ? 'preset' : 'background-tile';
+  button.dataset[kind] = key;
+  button.style.setProperty('--swatch',swatch);
+  const sample = document.createElement('span');
+  sample.className = 'swatch';
+  sample.setAttribute('aria-hidden','true');
+  button.setAttribute('aria-label',name);
+  button.append(sample);
+  container.append(button);
+  return button;
+}
+const morePalettes = $('more-palettes');
+const paletteToggle = $('palette-toggle');
+for (const [index,[key,palette]] of Object.entries(presets).entries()) {
+  const container = index < 3 ? $('palettes') : morePalettes;
+  const button = createTile(container,key,palette.name,paletteGradient(palette),'palette');
+  button.addEventListener('click',() => {
+    const changes = Object.fromEntries(paletteKeys.map(key => [key,palette[key]]));
+    if (!currentLayer().settings.xray) changes.xray = 100;
+    setSettings(changes);
+  });
+}
+paletteToggle.addEventListener('click',() => {
+  const expanded = morePalettes.hidden;
+  const label = expanded ? 'Свернуть список градиентов' : 'Показать остальные градиенты';
+  morePalettes.hidden = !expanded;
+  paletteToggle.setAttribute('aria-expanded',expanded);
+  paletteToggle.setAttribute('aria-label',label);
+  paletteToggle.title = label;
+});
+for (const [key,item] of Object.entries(backgrounds)) {
+  const button = createTile($('backgrounds'),key,item.name,item.swatch,'background');
+  button.addEventListener('click',() => setSettings({background:key}));
+}
+for (const group of all('[data-range]')) {
+  const {range,label,min,max,unit,signed} = group.dataset;
+  group.className = 'range';
+  const row = document.createElement('div');
+  row.className = 'range-top';
+  const text = document.createElement('label');
+  text.htmlFor = `field-${range}`;
+  text.textContent = label;
+  const output = document.createElement('output');
+  output.setAttribute('for',text.htmlFor);
+  row.append(text,output);
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.id = text.htmlFor;
+  input.min = min;
+  input.max = max;
+  input.dataset.key = range;
+  if (unit) input.dataset.unit = unit;
+  if (signed !== undefined) input.dataset.signed = '';
+  group.append(row,input);
+}
+for (const field of all('[data-key]')) {
+  let editing = false;
+  function onInput() {
+    const key = field.dataset.key;
+    const value = field.type === 'checkbox' ? field.checked : field.type === 'range' ? Number(field.value) : field.value;
+    const layer = currentLayer();
+    const settings = fieldSettings(key);
+    if (settings[key] === value) return;
+    if (!editing) checkpoint();
+    editing = true;
+    settings[key] = value;
+    if (field.closest('.palette-colors') && !settings.xray) settings.xray = 100;
+    if ((key === 'clickRadius' || key === 'clickSensitivity') && layer.selectionActions.some(action => action.type === 'click')) {
+      layer.selectionNeedsReplay = true;
+    }
+    refresh();
+  }
+  field.addEventListener('input',onInput);
+  field.addEventListener('change',() => {onInput(); editing=false;});
+  field.addEventListener('blur',() => {editing=false;});
+}
+for (const tabList of all('[role="tablist"]')) {
+  const tabButtons = [...tabList.querySelectorAll('[role="tab"]')];
+  for (const [index,button] of tabButtons.entries()) {
+    button.addEventListener('click',() => selectTab(button.id.slice(4)));
+    button.addEventListener('keydown',event => {
+      const next = {ArrowRight:(index+1)%tabButtons.length,ArrowLeft:(index-1+tabButtons.length)%tabButtons.length,Home:0,End:tabButtons.length-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectTab(tabButtons[next].id.slice(4),true);
+    });
+  }
+}
+for (const panel of all('[role="tabpanel"]')) {
+  panel.addEventListener('focusin',() => activatePanel(panel.id.slice(6)));
+}
+let activeInfo = null;
+let infoTimer;
+function hideInfo() {
+  clearTimeout(infoTimer);
+  if (!activeInfo) return;
+  activeInfo.tip.hidePopover();
+  activeInfo.button.setAttribute('aria-expanded','false');
+  activeInfo = null;
+}
+function showInfo(button,tip) {
+  clearTimeout(infoTimer);
+  if (activeInfo?.button === button) return;
+  hideInfo();
+  activeInfo = {button,tip,pinned:false};
+  button.setAttribute('aria-expanded','true');
+  tip.showPopover();
+  const anchor = button.getBoundingClientRect();
+  const left = clamp(anchor.left+(anchor.width-tip.offsetWidth)/2,10,innerWidth-tip.offsetWidth-10);
+  const below = anchor.bottom+6;
+  const top = below+tip.offsetHeight <= innerHeight-10 ? below : anchor.top-tip.offsetHeight-6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(10,top)}px`;
+}
+for (const tip of all('.info-tip')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'info-trigger';
+  button.textContent = 'i';
+  button.setAttribute('aria-label',tip.dataset.label);
+  button.setAttribute('aria-describedby',tip.id);
+  button.setAttribute('aria-expanded','false');
+  tip.before(button);
+  const closeAfterHover = () => {
+    if (activeInfo?.button !== button || activeInfo.pinned || button.matches(':focus-visible')) return;
+    clearTimeout(infoTimer);
+    infoTimer = setTimeout(hideInfo,140);
+  };
+  button.addEventListener('pointerenter',event => {
+    if (event.pointerType !== 'touch') showInfo(button,tip);
+  });
+  button.addEventListener('pointerleave',closeAfterHover);
+  tip.addEventListener('pointerenter',() => clearTimeout(infoTimer));
+  tip.addEventListener('pointerleave',closeAfterHover);
+  button.addEventListener('focus',() => {
+    if (button.matches(':focus-visible')) showInfo(button,tip);
+  });
+  button.addEventListener('blur',() => {if (activeInfo?.button === button) hideInfo();});
+  button.addEventListener('click',() => {
+    if (activeInfo?.button === button && activeInfo.pinned) {
+      hideInfo();
+    } else {
+      showInfo(button,tip);
+      activeInfo.pinned = true;
+    }
+  });
+}
+document.addEventListener('pointerdown',event => {
+  if (activeInfo && event.target !== activeInfo.button && !activeInfo.tip.contains(event.target)) hideInfo();
+});
+document.addEventListener('scroll',hideInfo,true);
+window.addEventListener('resize',hideInfo);
+for (const eventName of ['pointerdown','focusin']) {
+  document.addEventListener(eventName,event => {
+    const swatch = event.target.closest?.('#palette-colors input[type="color"]');
+    const name = $('palette-color-name');
+    name.hidden = !swatch;
+    if (swatch) name.textContent = swatch.getAttribute('aria-label');
+  });
+}
+$('add-object').addEventListener('click',() => {
+  checkpoint();
+  const layer = makeLayer(nextObjectId++);
+  objectLayers.push(layer);
+  activeLayerId = layer.id;
+  selectTab('area');
+  tool = 'select';
+  refresh();
+  const list = $('layer-list');
+  list.scrollTop = list.scrollHeight;
+});
+for (const id of ['frame-visible','object-visible']) {
+  $(id).addEventListener('change',event => {
+    const visible = event.target.checked;
+    checkpoint();
+    currentLayer().visible = visible;
+    refresh();
+  });
+}
+$('remove-object').addEventListener('click',() => {
+  checkpoint();
+  const index = objectLayers.findIndex(layer => layer.id === activeLayerId);
+  objectLayers.splice(index,1);
+  activeLayerId = objectLayers[Math.min(index,objectLayers.length-1)]?.id || 0;
+  tool = '';
+  updateBrushCursor();
+  refresh();
+});
+for (const button of all('[data-tool]')) button.addEventListener('click',() => {
+  tool = tool === button.dataset.tool ? '' : button.dataset.tool;
+  updateActions();
+});
+$('reset-tone').addEventListener('click',() => {
+  const keys = ['brightness','contrast','highlights','hue','xray'];
+  const values = currentLayer().id ? neutralColor : defaults;
+  setSettings(Object.fromEntries(keys.map(key => [key,values[key]])));
+});
+$('clear-selection').addEventListener('click',() => {
+  checkpoint();
+  const layer = currentLayer();
+  layer.selection = null;
+  layer.selectionActions = [];
+  layer.selectionNeedsReplay = false;
+  refresh();
+});
+$('clear-light').addEventListener('click',() => {
+  checkpoint(); currentLayer().lights = null; refresh();
+});
+$('show-mask').addEventListener('change',event => {showMask=event.target.checked; renderOverlay();});
+for (const id of ['upload','upload-empty']) {
+  $(id).addEventListener('click',() => $('photo-input').click());
+}
+$('upload-background').addEventListener('click',() => $('background-input').click());
+$('photo-input').addEventListener('change',event => {openPhoto(event.target.files[0]); event.target.value='';});
+$('background-input').addEventListener('change',event => {openBackground(event.target.files[0]); event.target.value='';});
+$('camera').addEventListener('click',toggleCamera);
+$('capture').addEventListener('click',capturePhoto);
+$('save').addEventListener('click',savePng);
+$('undo').addEventListener('click',restore);
+$('compare').addEventListener('click',() => {compare=!compare; updateBrushCursor(); refresh();});
+zoomFader.addEventListener('input',event => zoomTo(Number(event.target.value)/100));
+$('zoom-fit').addEventListener('click',() => zoomTo(1));
+overlay.addEventListener('pointerdown',startStroke);
+overlay.addEventListener('pointermove',drawStroke);
+overlay.addEventListener('pointerleave',() => {$('brush-cursor').hidden=true;});
+for (const name of ['pointerup','pointercancel','lostpointercapture']) overlay.addEventListener(name,endStroke);
+const stage = $('stage');
+stage.addEventListener('wheel',event => {
+  if (zoomFader.disabled || event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1;
+  const delta = clamp(event.deltaY*multiplier,-300,300);
+  zoomTo(zoom*Math.exp(-delta*.002),event);
+},{passive:false});
+stage.addEventListener('dragover',event => {
+  if (!event.dataTransfer.types.includes('Files')) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+  stage.classList.add('dragging');
+});
+stage.addEventListener('dragleave',event => {if (!stage.contains(event.relatedTarget)) stage.classList.remove('dragging');});
+stage.addEventListener('drop',event => {
+  event.preventDefault();
+  stage.classList.remove('dragging');
+  openPhoto(event.dataTransfer.files[0]);
+});
+document.addEventListener('keydown',event => {
+  if ($('editor-view').hidden) return;
+  if (event.key === 'Escape' && activeInfo) {
+    hideInfo();
+    return;
+  }
+  if (event.target.matches?.('.layer-name-input')) return;
+  if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === 'z' && history.length) {
+    event.preventDefault();
+    restore();
+  }
+  if (event.key === 'Escape' && tool) {
+    tool = '';
+    updateBrushCursor();
+    updateActions();
+  }
+});
+const workDialog = $('work-dialog');
+const workPreview = $('work-preview');
+for (const tile of all('.work-tile')) {
+  tile.addEventListener('click',() => {
+    const image = tile.querySelector('img');
+    workPreview.src = image.currentSrc || image.src;
+    workPreview.alt = image.alt;
+    workDialog.showModal();
+  });
+}
+const siteTitles = {
+  about:'maria chenk — дизайнер и автор MONRAY',
+  works:'Другие работы — maria chenk',
+  editor:'MONRAY — фоторедактор'
+};
+function showSiteView(focus = false) {
+  if (workDialog.open) workDialog.close();
+  const hash = location.hash.slice(1);
+  const legacyPreview = new URLSearchParams(location.search).has('preview');
+  const page = Object.hasOwn(siteTitles,hash) ? hash : !hash && legacyPreview ? 'editor' : 'about';
+  const editing = page === 'editor';
+  for (const section of Object.keys(siteTitles)) {
+    $(`${section}-view`).hidden = section !== page;
+    $(`nav-${section}`).setAttribute('aria-current',section === page ? 'page' : 'false');
+  }
+  $('site-nav').hidden = editing;
+  $('editor-back').hidden = !editing;
+  $('editor-actions').hidden = !editing;
+  document.title = siteTitles[page];
+  if (editing) {
+    updateLayout();
+  } else {
+    hideInfo();
+    if (stream || cameraPending) {
+      closeCamera();
+      refresh();
+    }
+  }
+  if (focus) {
+    window.scrollTo(0,0);
+    $(`${page}-view`).focus({preventScroll:true});
+  }
+}
+new ResizeObserver(updateLayout).observe($('viewer-slot'));
+window.addEventListener('resize',updateLayout);
+window.addEventListener('pagehide',closeCamera);
+window.addEventListener('hashchange',() => showSiteView(true));
+refresh();
+showSiteView();
+</script>
+</body>
+</html>
